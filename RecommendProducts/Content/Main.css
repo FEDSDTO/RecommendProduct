@@ -1,0 +1,62 @@
+﻿body {
+    font-family: "DFHeiStd-W7","華康黑體 Std W7", 'Microsoft JhengHei',Arial;
+    font-size: 19px;
+    font-weight:lighter;
+}
+
+div{
+    border:0px;
+    border-collapse:collapse;
+    border-spacing:0px 0px;
+    border-style:none;
+    padding: 0px;
+}
+
+table{
+    border:0px;
+    border-collapse:collapse;
+    border-spacing:0px 0px;
+    border-style:none;
+}
+
+tbody tr{
+    border:0px;
+    padding: 0 0 0 0;
+    border-style:none;
+    border-collapse:collapse;
+}
+
+a{
+    border:0px;
+    padding: 0 0 0 0;
+    border-style:none;
+    border-collapse:collapse;
+}
+
+tbody tr td{
+    border:0px;
+    padding: 0 0 0 0;
+    border-style:none;
+    border-collapse:collapse;
+}
+
+tr td{
+    border:0px;
+    padding: 0 0 0 0;
+    border-style:none;
+    border-collapse:collapse;
+}
+
+img{
+    border:0px;
+    padding:0 0 0 0;
+    float:left;
+    border-style:none;
+    border-collapse:collapse;
+}
+
+/* Override */
+.ddlWidth {
+    width: 80%;
+    height: 45px;
+}

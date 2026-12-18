@@ -1,0 +1,736 @@
+﻿<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\TypeScript\Microsoft.TypeScript.Default.props" Condition="Exists('$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\TypeScript\Microsoft.TypeScript.Default.props')" />
+  <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.0\build\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.0\build\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{347723F5-8736-49B7-91CC-055FB10F7CF0}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>RecommendProducts</RootNamespace>
+    <AssemblyName>RecommendProducts</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <UseIISExpress>true</UseIISExpress>
+    <Use64BitIISExpress />
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+    <TypeScriptToolsVersion>3.0</TypeScriptToolsVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System.Web.Razor">
+      <HintPath>..\packages\Microsoft.AspNet.Razor.3.2.4\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Webpages">
+      <HintPath>..\packages\Microsoft.AspNet.Webpages.3.2.4\lib\net45\System.Web.Webpages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Webpages.Deployment">
+      <HintPath>..\packages\Microsoft.AspNet.Webpages.3.2.4\lib\net45\System.Web.Webpages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Webpages.Razor">
+      <HintPath>..\packages\Microsoft.AspNet.Webpages.3.2.4\lib\net45\System.Web.Webpages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Helpers">
+      <HintPath>..\packages\Microsoft.AspNet.Webpages.3.2.4\lib\net45\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Web.Infrastructure">
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc">
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.2.4\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\packages\Newtonsoft.Json.11.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http.Formatting">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Client.5.2.4\lib\net45\System.Net.Http.Formatting.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Core.5.2.4\lib\net45\System.Web.Http.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http.WebHost">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.WebHost.5.2.4\lib\net45\System.Web.Http.WebHost.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform">
+      <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.0\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\bootstrap-grid.css" />
+    <Content Include="Content\bootstrap-grid.min.css" />
+    <Content Include="Content\bootstrap-reboot.css" />
+    <Content Include="Content\bootstrap-reboot.min.css" />
+    <Content Include="Content\bootstrap.css" />
+    <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Content\Main.css" />
+    <Content Include="Content\Online.css" />
+    <Content Include="Content\windowAlert.css" />
+    <Content Include="Global.asax" />
+    <Content Include="Images\11\1120191201.jpg" />
+    <Content Include="Images\11\1120191202.jpg" />
+    <Content Include="Images\11\1120191203.jpg" />
+    <Content Include="Images\11\1120191204.jpg" />
+    <Content Include="Images\11\1120191205.jpg" />
+    <Content Include="Images\11\1120200101.jpg" />
+    <Content Include="Images\11\1120200102.jpg" />
+    <Content Include="Images\11\20200123012.jpg" />
+    <Content Include="Images\11\20200123013.jpg" />
+    <Content Include="Images\11\20200123014.jpg" />
+    <Content Include="Images\11\20200123015.jpg" />
+    <Content Include="Images\11\20200123016.jpg" />
+    <Content Include="Images\11\20200123017.jpg" />
+    <Content Include="Images\11\20200123018.jpg" />
+    <Content Include="Images\12\1220191201.jpg" />
+    <Content Include="Images\12\1220191202.jpg" />
+    <Content Include="Images\12\1220191203.jpg" />
+    <Content Include="Images\12\1220191204.jpg" />
+    <Content Include="Images\12\1220191205.jpg" />
+    <Content Include="Images\12\1220200101.jpg" />
+    <Content Include="Images\12\1220200102.jpg" />
+    <Content Include="Images\12\1220200103.jpg" />
+    <Content Include="Images\12\1220200104.jpg" />
+    <Content Include="Images\12\1220200105.jpg" />
+    <Content Include="Images\12\1220200106.jpg" />
+    <Content Include="Images\12\1220200107.jpg" />
+    <Content Include="Images\12\20200123001.jpg" />
+    <Content Include="Images\12\20200123002.jpg" />
+    <Content Include="Images\12\20200123003.jpg" />
+    <Content Include="Images\12\20200123004.jpg" />
+    <Content Include="Images\12\20200123005.jpg" />
+    <Content Include="Images\12\20200123006.jpg" />
+    <Content Include="Images\12\20200123007.jpg" />
+    <Content Include="Images\12\20200123008.jpg" />
+    <Content Include="Images\12\20200123009.jpg" />
+    <Content Include="Images\12\20200123010.jpg" />
+    <Content Include="Images\12\20200123011.jpg" />
+    <Content Include="Images\13\1320191201.jpg" />
+    <Content Include="Images\13\1320191202.jpg" />
+    <Content Include="Images\13\1320191203.jpg" />
+    <Content Include="Images\13\1320191204.jpg" />
+    <Content Include="Images\13\1320191205.jpg" />
+    <Content Include="Images\13\1320200101.jpg" />
+    <Content Include="Images\13\1320200102.jpg" />
+    <Content Include="Images\13\1320200103.jpg" />
+    <Content Include="Images\13\1320200104.jpg" />
+    <Content Include="Images\13\1320200105.jpg" />
+    <Content Include="Images\13\20200123050.jpg" />
+    <Content Include="Images\13\20200123051.jpg" />
+    <Content Include="Images\13\20200123052.jpg" />
+    <Content Include="Images\13\20200123053.jpg" />
+    <Content Include="Images\14\1420191201.jpg" />
+    <Content Include="Images\14\1420191202.jpg" />
+    <Content Include="Images\14\1420191203.jpg" />
+    <Content Include="Images\14\1420191204.jpg" />
+    <Content Include="Images\14\1420191205.jpg" />
+    <Content Include="Images\14\1420200101.jpg" />
+    <Content Include="Images\14\1420200102.jpg" />
+    <Content Include="Images\14\1420200103.jpg" />
+    <Content Include="Images\14\1420200104.jpg" />
+    <Content Include="Images\14\1420200105.jpg" />
+    <Content Include="Images\14\1420200106.jpg" />
+    <Content Include="Images\14\20200123077.jpg" />
+    <Content Include="Images\14\20200123078.jpg" />
+    <Content Include="Images\14\20200123079.jpg" />
+    <Content Include="Images\15\1520191201.jpg" />
+    <Content Include="Images\15\1520191202.jpg" />
+    <Content Include="Images\15\1520191203.jpg" />
+    <Content Include="Images\15\1520191204.jpg" />
+    <Content Include="Images\15\1520191205.jpg" />
+    <Content Include="Images\15\1520200101.jpg" />
+    <Content Include="Images\15\1520200102.jpg" />
+    <Content Include="Images\15\1520200103.jpg" />
+    <Content Include="Images\15\1520200104.jpg" />
+    <Content Include="Images\15\1520200105.jpg" />
+    <Content Include="Images\15\1520200106.jpg" />
+    <Content Include="Images\15\20200123033.jpg" />
+    <Content Include="Images\15\20200123094.jpg" />
+    <Content Include="Images\16\1620191201.jpg" />
+    <Content Include="Images\16\1620191202.jpg" />
+    <Content Include="Images\16\1620191203.jpg" />
+    <Content Include="Images\16\1620191204.jpg" />
+    <Content Include="Images\16\1620191205.jpg" />
+    <Content Include="Images\16\1620200101.jpg" />
+    <Content Include="Images\16\1620200102.jpg" />
+    <Content Include="Images\16\1620200103.jpg" />
+    <Content Include="Images\16\1620200104.jpg" />
+    <Content Include="Images\16\1620200105.jpg" />
+    <Content Include="Images\16\1620200106.jpg" />
+    <Content Include="Images\16\1620200107.jpg" />
+    <Content Include="Images\16\1620200108.jpg" />
+    <Content Include="Images\16\1620200109.jpg" />
+    <Content Include="Images\16\1620200110.jpg" />
+    <Content Include="Images\16\20200123034.jpg" />
+    <Content Include="Images\16\20200123035.jpg" />
+    <Content Include="Images\16\20200123036.jpg" />
+    <Content Include="Images\16\20200123037.jpg" />
+    <Content Include="Images\16\20200123038.jpg" />
+    <Content Include="Images\16\20200123039.jpg" />
+    <Content Include="Images\16\20200123040.jpg" />
+    <Content Include="Images\16\20200123041.jpg" />
+    <Content Include="Images\16\20200123042.jpg" />
+    <Content Include="Images\16\20200123043.jpg" />
+    <Content Include="Images\16\20200123044.jpg" />
+    <Content Include="Images\16\20200123045.jpg" />
+    <Content Include="Images\16\20200123046.jpg" />
+    <Content Include="Images\16\20200123047.jpg" />
+    <Content Include="Images\16\20200123048.jpg" />
+    <Content Include="Images\16\20200123049.jpg" />
+    <Content Include="Images\17\1720191201.jpg" />
+    <Content Include="Images\17\1720191202.jpg" />
+    <Content Include="Images\17\1720191203.jpg" />
+    <Content Include="Images\17\1720191204.jpg" />
+    <Content Include="Images\17\1720191205.jpg" />
+    <Content Include="Images\17\1720200101.jpg" />
+    <Content Include="Images\17\1720200102.jpg" />
+    <Content Include="Images\17\1720200103.jpg" />
+    <Content Include="Images\17\1720200104.jpg" />
+    <Content Include="Images\17\1720200105.jpg" />
+    <Content Include="Images\17\20200123066.jpg" />
+    <Content Include="Images\17\20200123067.jpg" />
+    <Content Include="Images\17\20200123068.jpg" />
+    <Content Include="Images\17\20200123069.jpg" />
+    <Content Include="Images\17\20200123070.jpg" />
+    <Content Include="Images\17\20200123071.jpg" />
+    <Content Include="Images\17\20200123072.jpg" />
+    <Content Include="Images\17\20200123073.jpg" />
+    <Content Include="Images\17\20200123074.jpg" />
+    <Content Include="Images\17\20200123075.jpg" />
+    <Content Include="Images\17\20200123076.jpg" />
+    <Content Include="Images\18\1820191201.jpg" />
+    <Content Include="Images\18\1820191202.jpg" />
+    <Content Include="Images\18\1820191203.jpg" />
+    <Content Include="Images\18\1820191204.jpg" />
+    <Content Include="Images\18\1820191205.jpg" />
+    <Content Include="Images\18\1820200101.jpg" />
+    <Content Include="Images\18\1820200102.jpg" />
+    <Content Include="Images\18\1820200103.jpg" />
+    <Content Include="Images\18\1820200104.jpg" />
+    <Content Include="Images\18\1820200105.jpg" />
+    <Content Include="Images\18\1820200106.jpg" />
+    <Content Include="Images\18\1820200107.jpg" />
+    <Content Include="Images\18\1820200108.jpg" />
+    <Content Include="Images\18\20200123054.jpg" />
+    <Content Include="Images\18\20200123055.jpg" />
+    <Content Include="Images\18\20200123056.jpg" />
+    <Content Include="Images\18\20200123057.jpg" />
+    <Content Include="Images\18\20200123058.jpg" />
+    <Content Include="Images\18\20200123059.jpg" />
+    <Content Include="Images\18\20200123060.jpg" />
+    <Content Include="Images\18\20200123061.jpg" />
+    <Content Include="Images\18\20200123062.jpg" />
+    <Content Include="Images\18\20200123063.jpg" />
+    <Content Include="Images\18\20200123064.jpg" />
+    <Content Include="Images\18\20200123065.jpg" />
+    <Content Include="Images\19\1920191201.jpg" />
+    <Content Include="Images\19\1920191202.jpg" />
+    <Content Include="Images\19\1920191203.jpg" />
+    <Content Include="Images\19\1920191204.jpg" />
+    <Content Include="Images\19\1920191205.jpg" />
+    <Content Include="Images\19\20200123080.jpg" />
+    <Content Include="Images\19\20200123081.jpg" />
+    <Content Include="Images\19\20200123082.jpg" />
+    <Content Include="Images\19\20200123083.jpg" />
+    <Content Include="Images\19\20200123084.jpg" />
+    <Content Include="Images\21\20200123019.jpg" />
+    <Content Include="Images\21\20200123020.jpg" />
+    <Content Include="Images\21\20200123021.jpg" />
+    <Content Include="Images\21\20200123022.jpg" />
+    <Content Include="Images\21\20200123023.jpg" />
+    <Content Include="Images\21\20200123024.jpg" />
+    <Content Include="Images\21\20200123025.jpg" />
+    <Content Include="Images\21\20200123026.jpg" />
+    <Content Include="Images\21\20200123027.jpg" />
+    <Content Include="Images\21\20200123028.jpg" />
+    <Content Include="Images\21\20200123029.jpg" />
+    <Content Include="Images\21\20200123030.jpg" />
+    <Content Include="Images\21\20200123031.jpg" />
+    <Content Include="Images\21\20200123032.jpg" />
+    <Content Include="Images\21\2120191201.jpg" />
+    <Content Include="Images\21\2120191202.jpg" />
+    <Content Include="Images\21\2120191203.jpg" />
+    <Content Include="Images\21\2120191204.jpg" />
+    <Content Include="Images\21\2120191205.jpg" />
+    <Content Include="Images\21\2120200101.jpg" />
+    <Content Include="Images\21\2120200102.jpg" />
+    <Content Include="Images\21\2120200103.jpg" />
+    <Content Include="Images\21\2120200104.jpg" />
+    <Content Include="Images\21\2120200105.jpg" />
+    <Content Include="Images\21\2120200106.jpg" />
+    <Content Include="Images\21\2120200107.jpg" />
+    <Content Include="Images\21\2120200108.jpg" />
+    <Content Include="Images\21\2120200109.jpg" />
+    <Content Include="Images\21\2120200110.jpg" />
+    <Content Include="Images\21\2120200111.jpg" />
+    <Content Include="Images\21\2120200112.jpg" />
+    <Content Include="Images\23\20200123085.jpg" />
+    <Content Include="Images\23\20200123086.jpg" />
+    <Content Include="Images\23\20200123087.jpg" />
+    <Content Include="Images\23\20200123088.jpg" />
+    <Content Include="Images\23\20200123089.jpg" />
+    <Content Include="Images\23\20200123090.jpg" />
+    <Content Include="Images\23\20200123091.jpg" />
+    <Content Include="Images\23\20200123092.jpg" />
+    <Content Include="Images\23\20200123093.jpg" />
+    <Content Include="Images\23\2320191201.jpg" />
+    <Content Include="Images\23\2320191202.jpg" />
+    <Content Include="Images\23\2320191203.jpg" />
+    <Content Include="Images\23\2320191204.jpg" />
+    <Content Include="Images\23\2320191205.jpg" />
+    <Content Include="Images\23\2320191206.jpg" />
+    <Content Include="Images\23\2320191207.jpg" />
+    <Content Include="Images\23\2320200101.jpg" />
+    <Content Include="Images\23\2320200102.jpg" />
+    <Content Include="Images\23\2320200103.jpg" />
+    <Content Include="Images\23\2320200104.jpg" />
+    <Content Include="Images\23\2320200105.jpg" />
+    <Content Include="Images\23\2320200106.jpg" />
+    <Content Include="Images\23\2320200107.jpg" />
+    <Content Include="Images\A13_FB.jpg" />
+    <Content Include="Images\banner\list-image-1.jpg" />
+    <Content Include="Images\banner\list-image-2.jpg" />
+    <Content Include="Images\banner\list-image-3.jpg" />
+    <Content Include="Images\banner\list-image-4.jpg" />
+    <Content Include="Images\banner\list-image-5.jpg" />
+    <Content Include="Images\banner\list-image-6.jpg" />
+    <Content Include="Images\banner\list-image-7.jpg" />
+    <Content Include="Images\banner\list-image-8.jpg" />
+    <Content Include="Images\banner\list-image-9.jpg" />
+    <Content Include="Images\oop.png" />
+    <Content Include="Models\FEDSMBR.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>FEDSMBR.edmx</DependentUpon>
+      <LastGenOutput>FEDSMBR.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="Models\FEDSMBR.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>FEDSMBR.edmx</DependentUpon>
+      <LastGenOutput>FEDSMBR.cs</LastGenOutput>
+    </Content>
+    <Content Include="Models\MemberPreferences.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>MemberPreferences.Context.cs</LastGenOutput>
+      <DependentUpon>MemberPreferences.edmx</DependentUpon>
+    </Content>
+    <Content Include="Models\MemberPreferences.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>MemberPreferences.edmx</DependentUpon>
+      <LastGenOutput>MemberPreferences.cs</LastGenOutput>
+    </Content>
+    <Content Include="Scripts\bootstrap.bundle.js" />
+    <Content Include="Scripts\bootstrap.bundle.min.js" />
+    <Content Include="Scripts\bootstrap.js" />
+    <Content Include="Scripts\bootstrap.min.js" />
+    <Content Include="Scripts\esm\popper-utils.js" />
+    <Content Include="Scripts\esm\popper-utils.min.js" />
+    <Content Include="Scripts\esm\popper.js" />
+    <Content Include="Scripts\esm\popper.min.js" />
+    <Content Include="Scripts\index.js.flow" />
+    <Content Include="Scripts\esm\popper.min.js.map" />
+    <Content Include="Scripts\esm\popper.js.map" />
+    <Content Include="Scripts\esm\popper-utils.min.js.map" />
+    <Content Include="Scripts\esm\popper-utils.js.map" />
+    <Content Include="Scripts\bootstrap.min.js.map" />
+    <Content Include="Scripts\bootstrap.js.map" />
+    <Content Include="Scripts\bootstrap.bundle.min.js.map" />
+    <Content Include="Scripts\bootstrap.bundle.js.map" />
+    <Content Include="Content\bootstrap.min.css.map" />
+    <Content Include="Content\bootstrap.css.map" />
+    <Content Include="Content\bootstrap-reboot.min.css.map" />
+    <Content Include="Content\bootstrap-reboot.css.map" />
+    <Content Include="Content\bootstrap-grid.min.css.map" />
+    <Content Include="Content\bootstrap-grid.css.map" />
+    <EntityDeploy Include="Models\MemberPreferences.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>MemberPreferences.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <Content Include="Models\MemberPreferences.edmx.diagram">
+      <DependentUpon>MemberPreferences.edmx</DependentUpon>
+    </Content>
+    <EntityDeploy Include="Models\FEDSMBR.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>FEDSMBR.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <Content Include="Models\FEDSMBR.edmx.diagram">
+      <DependentUpon>FEDSMBR.edmx</DependentUpon>
+    </Content>
+    <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
+    <None Include="Scripts\jquery-3.0.0-vsdoc.js" />
+    <Content Include="Scripts\jquery-3.0.0.js" />
+    <Content Include="Scripts\jquery-3.0.0.min.js" />
+    <Content Include="Scripts\jquery-3.0.0.slim.js" />
+    <Content Include="Scripts\jquery-3.0.0.slim.min.js" />
+    <Content Include="Scripts\popper-utils.js" />
+    <Content Include="Scripts\popper-utils.min.js" />
+    <Content Include="Scripts\popper.js" />
+    <Content Include="Scripts\popper.min.js" />
+    <Content Include="Scripts\src\index.js" />
+    <Content Include="Scripts\src\methods\defaults.js" />
+    <Content Include="Scripts\src\methods\destroy.js" />
+    <Content Include="Scripts\src\methods\disableEventListeners.js" />
+    <Content Include="Scripts\src\methods\enableEventListeners.js" />
+    <Content Include="Scripts\src\methods\placements.js" />
+    <Content Include="Scripts\src\methods\update.js" />
+    <Content Include="Scripts\src\modifiers\applyStyle.js" />
+    <Content Include="Scripts\src\modifiers\arrow.js" />
+    <Content Include="Scripts\src\modifiers\computeStyle.js" />
+    <Content Include="Scripts\src\modifiers\flip.js" />
+    <Content Include="Scripts\src\modifiers\hide.js" />
+    <Content Include="Scripts\src\modifiers\index.js" />
+    <Content Include="Scripts\src\modifiers\inner.js" />
+    <Content Include="Scripts\src\modifiers\keepTogether.js" />
+    <Content Include="Scripts\src\modifiers\offset.js" />
+    <Content Include="Scripts\src\modifiers\preventOverflow.js" />
+    <Content Include="Scripts\src\modifiers\shift.js" />
+    <Content Include="Scripts\src\utils\clockwise.js" />
+    <Content Include="Scripts\src\utils\computeAutoPlacement.js" />
+    <Content Include="Scripts\src\utils\debounce.js" />
+    <Content Include="Scripts\src\utils\find.js" />
+    <Content Include="Scripts\src\utils\findCommonOffsetParent.js" />
+    <Content Include="Scripts\src\utils\findIndex.js" />
+    <Content Include="Scripts\src\utils\getBordersSize.js" />
+    <Content Include="Scripts\src\utils\getBoundaries.js" />
+    <Content Include="Scripts\src\utils\getBoundingClientRect.js" />
+    <Content Include="Scripts\src\utils\getClientRect.js" />
+    <Content Include="Scripts\src\utils\getFixedPositionOffsetParent.js" />
+    <Content Include="Scripts\src\utils\getOffsetParent.js" />
+    <Content Include="Scripts\src\utils\getOffsetRect.js" />
+    <Content Include="Scripts\src\utils\getOffsetRectRelativeToArbitraryNode.js" />
+    <Content Include="Scripts\src\utils\getOppositePlacement.js" />
+    <Content Include="Scripts\src\utils\getOppositeVariation.js" />
+    <Content Include="Scripts\src\utils\getOuterSizes.js" />
+    <Content Include="Scripts\src\utils\getParentNode.js" />
+    <Content Include="Scripts\src\utils\getPopperOffsets.js" />
+    <Content Include="Scripts\src\utils\getReferenceNode.js" />
+    <Content Include="Scripts\src\utils\getReferenceOffsets.js" />
+    <Content Include="Scripts\src\utils\getRoot.js" />
+    <Content Include="Scripts\src\utils\getRoundedOffsets.js" />
+    <Content Include="Scripts\src\utils\getScroll.js" />
+    <Content Include="Scripts\src\utils\getScrollParent.js" />
+    <Content Include="Scripts\src\utils\getStyleComputedProperty.js" />
+    <Content Include="Scripts\src\utils\getSupportedPropertyName.js" />
+    <Content Include="Scripts\src\utils\getViewportOffsetRectRelativeToArtbitraryNode.js" />
+    <Content Include="Scripts\src\utils\getWindow.js" />
+    <Content Include="Scripts\src\utils\getWindowSizes.js" />
+    <Content Include="Scripts\src\utils\includeScroll.js" />
+    <Content Include="Scripts\src\utils\index.js" />
+    <Content Include="Scripts\src\utils\isBrowser.js" />
+    <Content Include="Scripts\src\utils\isFixed.js" />
+    <Content Include="Scripts\src\utils\isFunction.js" />
+    <Content Include="Scripts\src\utils\isIE.js" />
+    <Content Include="Scripts\src\utils\isModifierEnabled.js" />
+    <Content Include="Scripts\src\utils\isModifierRequired.js" />
+    <Content Include="Scripts\src\utils\isNumeric.js" />
+    <Content Include="Scripts\src\utils\isOffsetContainer.js" />
+    <Content Include="Scripts\src\utils\removeEventListeners.js" />
+    <Content Include="Scripts\src\utils\runModifiers.js" />
+    <Content Include="Scripts\src\utils\setAttributes.js" />
+    <Content Include="Scripts\src\utils\setStyles.js" />
+    <Content Include="Scripts\src\utils\setupEventListeners.js" />
+    <Content Include="Scripts\umd\popper-utils.js" />
+    <Content Include="Scripts\umd\popper-utils.min.js" />
+    <Content Include="Scripts\umd\popper.js" />
+    <Content Include="Scripts\umd\popper.min.js" />
+    <Content Include="Scripts\windowAlert.js" />
+    <Content Include="Web.config">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Scripts\umd\popper.min.js.map" />
+    <Content Include="Scripts\umd\popper.js.map" />
+    <Content Include="Scripts\umd\popper.js.flow" />
+    <Content Include="Scripts\umd\popper-utils.min.js.map" />
+    <Content Include="Scripts\umd\popper-utils.js.map" />
+    <Content Include="Scripts\README.md" />
+    <Content Include="Scripts\popper.min.js.map" />
+    <Content Include="Scripts\popper.js.map" />
+    <Content Include="Scripts\popper-utils.min.js.map" />
+    <Content Include="Scripts\popper-utils.js.map" />
+    <Content Include="Views\Home\Index.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="App_Start\WebApiConfig.cs" />
+    <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ActionToken.cs">
+      <DependentUpon>FEDSMBR.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Application.cs">
+      <DependentUpon>FEDSMBR.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ApplicationTokenList.cs">
+      <DependentUpon>FEDSMBR.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Apply.cs">
+      <DependentUpon>FEDSMBR.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\AppVersion.cs">
+      <DependentUpon>FEDSMBR.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Area.cs">
+      <DependentUpon>FEDSMBR.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\CashPoint.cs">
+      <DependentUpon>FEDSMBR.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\CashPoint_Log.cs">
+      <DependentUpon>FEDSMBR.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\CheckMember_Log.cs">
+      <DependentUpon>FEDSMBR.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\City.cs">
+      <DependentUpon>FEDSMBR.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Coupon.cs">
+      <DependentUpon>FEDSMBR.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ErrorLog.cs">
+      <DependentUpon>FEDSMBR.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\FEDSMBR.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FEDSMBR.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\FEDSMBR.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FEDSMBR.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\FEDSMBR.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FEDSMBR.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GenderAgePromotion.cs">
+      <DependentUpon>MemberPreferences.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GenderPromotion.cs">
+      <DependentUpon>MemberPreferences.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\HappyGoCard.cs">
+      <DependentUpon>FEDSMBR.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\HappyGoCard_Log.cs">
+      <DependentUpon>FEDSMBR.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MainCategory.cs">
+      <DependentUpon>MemberPreferences.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Member.cs">
+      <DependentUpon>FEDSMBR.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MemberCar.cs">
+      <DependentUpon>FEDSMBR.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MemberCoupon.cs">
+      <DependentUpon>FEDSMBR.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MemberCoupon_Log.cs">
+      <DependentUpon>FEDSMBR.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MemberDevice.cs">
+      <DependentUpon>FEDSMBR.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MemberNewIdentity.cs">
+      <DependentUpon>FEDSMBR.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MemberPhoneFight.cs">
+      <DependentUpon>FEDSMBR.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MemberPreferences.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>MemberPreferences.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MemberPreferences.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>MemberPreferences.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MemberPreferences.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>MemberPreferences.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MemberPreferencesRecord.cs">
+      <DependentUpon>MemberPreferences.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MemberReceive.cs">
+      <DependentUpon>FEDSMBR.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MemberSocialIdentity.cs">
+      <DependentUpon>FEDSMBR.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MemberTokenList.cs">
+      <DependentUpon>FEDSMBR.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Member_Log.cs">
+      <DependentUpon>FEDSMBR.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Message.cs">
+      <DependentUpon>FEDSMBR.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MessageTask.cs">
+      <DependentUpon>FEDSMBR.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Parameter.cs">
+      <DependentUpon>FEDSMBR.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ParkingOrder.cs">
+      <DependentUpon>FEDSMBR.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ParkingOrder_Log.cs">
+      <DependentUpon>FEDSMBR.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Product.cs">
+      <DependentUpon>MemberPreferences.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PushCommand.cs">
+      <DependentUpon>FEDSMBR.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PushDevice.cs">
+      <DependentUpon>FEDSMBR.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PushImport.cs">
+      <DependentUpon>FEDSMBR.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\SalesOrder.cs">
+      <DependentUpon>FEDSMBR.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\SalesOrder_Log.cs">
+      <DependentUpon>FEDSMBR.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\SmsSubmit_log.cs">
+      <DependentUpon>FEDSMBR.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Temp_Member.cs">
+      <DependentUpon>FEDSMBR.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ViewModel\Props_PromotionProduct.cs" />
+    <Compile Include="Models\WhiteList.cs">
+      <DependentUpon>FEDSMBR.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Views\web.config" />
+    <None Include="packages.config" />
+    <Content Include="Scripts\jquery-3.0.0.slim.min.map" />
+    <Content Include="Scripts\jquery-3.0.0.min.map" />
+    <None Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+    <Folder Include="Content\LightBox\" />
+    <Folder Include="Images\20\" />
+  </ItemGroup>
+  <ItemGroup>
+    <TypeScriptCompile Include="Scripts\index.d.ts" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{4A0DDDB5-7A95-4FBF-97CC-616D07737A77}" />
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\TypeScript\Microsoft.TypeScript.targets" Condition="Exists('$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\TypeScript\Microsoft.TypeScript.targets')" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>51271</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:51271/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>此專案參考這部電腦上所缺少的 NuGet 套件。請啟用 NuGet 套件還原，以下載該套件。如需詳細資訊，請參閱 http://go.microsoft.com/fwlink/?LinkID=322105。缺少的檔案是 {0}。</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.0\build\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.0\build\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+  </Target>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

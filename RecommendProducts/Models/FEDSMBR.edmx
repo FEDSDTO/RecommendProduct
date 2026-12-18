@@ -1,0 +1,2764 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="FEDSMBRModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="ActionToken">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Account" Type="nvarchar" MaxLength="100" />
+          <Property Name="Token" Type="nvarchar" MaxLength="100" />
+          <Property Name="Expire" Type="datetime" />
+          <Property Name="Used" Type="bit" />
+          <Property Name="Type" Type="int" />
+        </EntityType>
+        <EntityType Name="Application">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ApId" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="Password" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="ApName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Status" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="Token" Type="varchar" MaxLength="100" />
+          <Property Name="Expire" Type="datetime" />
+          <Property Name="JoinCallbackUrl" Type="varchar" MaxLength="500" />
+        </EntityType>
+        <EntityType Name="ApplicationTokenList">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ApId" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="Token" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="StartDateTime" Type="datetime" Nullable="false" />
+          <Property Name="EndDateTime" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Apply">
+          <Key>
+            <PropertyRef Name="Account" />
+          </Key>
+          <Property Name="Account" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="EventNo" Type="nvarchar" MaxLength="20" />
+          <Property Name="ApId" Type="nvarchar" MaxLength="20" />
+          <Property Name="Name" Type="nvarchar" MaxLength="100" />
+          <Property Name="Phone" Type="varchar" MaxLength="20" />
+          <Property Name="Email" Type="varchar" MaxLength="100" />
+          <Property Name="IP" Type="varchar" MaxLength="15" />
+          <Property Name="Description" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="AppVersion">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="OS" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="Version" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Expire" Type="datetime" />
+        </EntityType>
+        <EntityType Name="Area">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CityId" Type="int" Nullable="false" />
+          <Property Name="ZipCode" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="Status" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="CashPoint">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="BillOrderNo" Type="varchar" MaxLength="20" />
+          <Property Name="SalesOrderNo" Type="varchar" MaxLength="20" />
+          <Property Name="Account" Type="varchar" MaxLength="100" />
+          <Property Name="OriginalCashPoint" Type="decimal" Precision="15" Scale="4" Nullable="false" />
+          <Property Name="RemainCashPoint" Type="decimal" Precision="15" Scale="4" Nullable="false" />
+          <Property Name="Description" Type="nvarchar" MaxLength="50" />
+          <Property Name="Type" Type="nvarchar" MaxLength="10" />
+          <Property Name="EventNo" Type="nvarchar" MaxLength="20" />
+          <Property Name="CreateDate" Type="datetime" Nullable="false" />
+          <Property Name="StartDate" Type="datetime" Nullable="false" />
+          <Property Name="EndDate" Type="datetime" Nullable="false" />
+          <Property Name="Remark" Type="nvarchar" MaxLength="200" />
+          <Property Name="Status" Type="varchar" MaxLength="10" />
+        </EntityType>
+        <EntityType Name="CashPoint_Log">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="BillOrderNo" Type="varchar" MaxLength="20" />
+          <Property Name="SalesOrderNo" Type="varchar" MaxLength="20" />
+          <Property Name="EventNo" Type="nvarchar" MaxLength="20" />
+          <Property Name="Description" Type="nvarchar" MaxLength="50" />
+          <Property Name="Type" Type="nvarchar" MaxLength="10" />
+          <Property Name="Account" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="UseCashPoint" Type="decimal" Precision="15" Scale="4" Nullable="false" />
+          <Property Name="CreateOn" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="CheckMember_Log">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Type" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="100" />
+          <Property Name="RocId" Type="varchar" MaxLength="20" />
+          <Property Name="Cellphone" Type="varchar" MaxLength="20" />
+          <Property Name="Token" Type="nvarchar" MaxLength="100" />
+          <Property Name="Result" Type="bit" Nullable="false" />
+          <Property Name="Message" Type="nvarchar" MaxLength="200" />
+          <Property Name="CreateDate" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="City">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="Status" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Coupon">
+          <Key>
+            <PropertyRef Name="Code" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Code" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="MallId" Type="int" />
+          <Property Name="Title" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="UseStartDate" Type="datetime" />
+          <Property Name="UseEndDate" Type="datetime" />
+          <Property Name="Price" Type="decimal" Precision="15" Scale="0" Nullable="false" />
+          <Property Name="Kind" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="EventNo" Type="nvarchar" MaxLength="20" />
+          <Property Name="LimitPrice" Type="decimal" Precision="15" Scale="0" Nullable="false" />
+          <Property Name="UseLimit" Type="varchar" MaxLength="20" />
+          <Property Name="PrintInformation" Type="nvarchar" MaxLength="500" />
+          <Property Name="CreateDate" Type="datetime" Nullable="false" />
+          <Property Name="Status" Type="varchar" MaxLength="10" />
+          <Property Name="Remark" Type="nvarchar" MaxLength="128" />
+        </EntityType>
+        <EntityType Name="ErrorLog">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Url" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="ErrorMessage" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="CreateDate" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="HappyGoCard">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="LoyaltyId" Type="varchar" MaxLength="13" Nullable="false" />
+          <Property Name="HgpId" Type="varchar" MaxLength="32" Nullable="false" />
+          <Property Name="Account" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="ROCId" Type="varchar" MaxLength="20" />
+          <Property Name="Password" Type="varchar" MaxLength="128" Nullable="false" />
+          <Property Name="IP" Type="varchar" MaxLength="15" />
+          <Property Name="Muid" Type="varchar" MaxLength="50" />
+          <Property Name="PhoneValidCode" Type="varchar" MaxLength="6" />
+          <Property Name="PhoneValidExpire" Type="datetime" />
+          <Property Name="PhoneValidDate" Type="datetime" />
+          <Property Name="CreateDate" Type="datetime" Nullable="false" />
+          <Property Name="EditDate" Type="datetime" Nullable="false" />
+          <Property Name="Status" Type="int" Nullable="false" />
+          <Property Name="PublicKey" Type="varchar" MaxLength="1024" />
+          <Property Name="FailedCount" Type="int" Nullable="false" />
+          <Property Name="IsLockout" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="HappyGoCard_Log">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="LoyaltyId" Type="varchar" MaxLength="13" Nullable="false" />
+          <Property Name="HgpId" Type="varchar" MaxLength="32" Nullable="false" />
+          <Property Name="Account" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="ROCId" Type="varchar" MaxLength="20" />
+          <Property Name="Password" Type="varchar" MaxLength="128" Nullable="false" />
+          <Property Name="IP" Type="varchar" MaxLength="15" />
+          <Property Name="Muid" Type="varchar" MaxLength="50" />
+          <Property Name="PhoneValidCode" Type="varchar" MaxLength="6" />
+          <Property Name="PhoneValidExpire" Type="datetime" />
+          <Property Name="PhoneValidDate" Type="datetime" />
+          <Property Name="CreateDate" Type="datetime" Nullable="false" />
+          <Property Name="Description" Type="nvarchar" MaxLength="50" />
+          <Property Name="PublicKey" Type="varchar" MaxLength="1024" />
+          <Property Name="FailedCount" Type="int" />
+          <Property Name="IsLockout" Type="bit" />
+        </EntityType>
+        <EntityType Name="Member">
+          <Key>
+            <PropertyRef Name="Account" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Account" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="FbId" Type="varchar" MaxLength="100" />
+          <Property Name="GeId" Type="varchar" MaxLength="100" />
+          <Property Name="Name" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Email" Type="varchar" MaxLength="100" />
+          <Property Name="Password" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Gender" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="Birthday" Type="datetime" Nullable="false" />
+          <Property Name="Cellphone" Type="varchar" MaxLength="20" />
+          <Property Name="HappyGoCardNo" Type="varchar" MaxLength="50" />
+          <Property Name="ROCId" Type="varchar" MaxLength="20" />
+          <Property Name="ZipCode" Type="varchar" MaxLength="5" />
+          <Property Name="City" Type="nvarchar" MaxLength="50" />
+          <Property Name="Area" Type="nvarchar" MaxLength="50" />
+          <Property Name="Road" Type="nvarchar" MaxLength="50" />
+          <Property Name="Address" Type="nvarchar" MaxLength="200" />
+          <Property Name="NotifySMS" Type="int" Nullable="false" />
+          <Property Name="NotifyDM" Type="int" Nullable="false" />
+          <Property Name="ApId" Type="nvarchar" MaxLength="20" />
+          <Property Name="EventNo" Type="nvarchar" MaxLength="20" />
+          <Property Name="ValidCode" Type="uniqueidentifier" />
+          <Property Name="ValidExpire" Type="datetime" />
+          <Property Name="ValidDate" Type="datetime" />
+          <Property Name="IP" Type="varchar" MaxLength="15" />
+          <Property Name="CreateDate" Type="datetime" Nullable="false" />
+          <Property Name="EditDate" Type="datetime" />
+          <Property Name="PhoneValidCode" Type="varchar" MaxLength="6" />
+          <Property Name="PhoneValidExpire" Type="datetime" />
+          <Property Name="PhoneValidDate" Type="datetime" />
+          <Property Name="PhoneValidToken" Type="varchar" MaxLength="100" />
+          <Property Name="PhoneValidTokenExpire" Type="datetime" />
+          <Property Name="Status" Type="int" />
+          <Property Name="MobileCarrier" Type="char" MaxLength="8" />
+          <Property Name="IsRealVerify" Type="bit" Nullable="false" />
+          <Property Name="RealVerifyDate" Type="datetime" />
+          <Property Name="IsEnable" Type="bit" Nullable="false" />
+          <Property Name="IsAgree" Type="bit" Nullable="false" />
+          <Property Name="IsAgreeDate" Type="datetime" />
+          <Property Name="THappyGoCardNo" Type="varchar" MaxLength="50" />
+          <Property Name="HgpId" Type="varchar" MaxLength="32" />
+          <Property Name="IsVerifyHappyGo" Type="bit" Nullable="false" />
+          <Property Name="IsAgreeHg" Type="bit" Nullable="false" />
+          <Property Name="IsAgreeHgDate" Type="datetime" />
+          <Property Name="LineId" Type="nvarchar(max)" />
+          <Property Name="PersonContactId" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="Member_Log">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FbId" Type="varchar" MaxLength="100" />
+          <Property Name="GeId" Type="varchar" MaxLength="100" />
+          <Property Name="Account" Type="varchar" MaxLength="100" />
+          <Property Name="Name" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Email" Type="varchar" MaxLength="100" />
+          <Property Name="Password" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Gender" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="Birthday" Type="datetime" Nullable="false" />
+          <Property Name="Cellphone" Type="varchar" MaxLength="20" />
+          <Property Name="HappyGoCardNo" Type="varchar" MaxLength="50" />
+          <Property Name="ROCId" Type="varchar" MaxLength="20" />
+          <Property Name="ZipCode" Type="varchar" MaxLength="5" />
+          <Property Name="City" Type="nvarchar" MaxLength="50" />
+          <Property Name="Area" Type="nvarchar" MaxLength="50" />
+          <Property Name="Road" Type="nvarchar" MaxLength="50" />
+          <Property Name="Address" Type="nvarchar" MaxLength="200" />
+          <Property Name="NotifySMS" Type="int" Nullable="false" />
+          <Property Name="NotifyDM" Type="int" Nullable="false" />
+          <Property Name="ApId" Type="nvarchar" MaxLength="20" />
+          <Property Name="EventNo" Type="nvarchar" MaxLength="20" />
+          <Property Name="ValidCode" Type="uniqueidentifier" />
+          <Property Name="ValidExpire" Type="datetime" />
+          <Property Name="ValidDate" Type="datetime" />
+          <Property Name="IP" Type="varchar" MaxLength="15" />
+          <Property Name="Description" Type="nvarchar" MaxLength="50" />
+          <Property Name="CreateDate" Type="datetime" Nullable="false" />
+          <Property Name="EditDate" Type="datetime" />
+          <Property Name="PhoneValidCode" Type="varchar" MaxLength="6" />
+          <Property Name="PhoneValidExpire" Type="datetime" />
+          <Property Name="PhoneValidDate" Type="datetime" />
+          <Property Name="PhoneValidToken" Type="varchar" MaxLength="100" />
+          <Property Name="PhoneValidTokenExpire" Type="datetime" />
+          <Property Name="Status" Type="int" />
+          <Property Name="MobileCarrier" Type="char" MaxLength="8" />
+          <Property Name="IsRealVerify" Type="bit" Nullable="false" />
+          <Property Name="RealVerifyDate" Type="datetime" />
+          <Property Name="IsEnable" Type="bit" Nullable="false" />
+          <Property Name="IsAgree" Type="bit" Nullable="false" />
+          <Property Name="IsAgreeDate" Type="datetime" />
+          <Property Name="THappyGoCardNo" Type="varchar" MaxLength="50" />
+          <Property Name="HgpId" Type="varchar" MaxLength="32" />
+          <Property Name="IsVerifyHappyGo" Type="bit" />
+          <Property Name="IsAgreeHg" Type="bit" />
+          <Property Name="IsAgreeHgDate" Type="datetime" />
+          <Property Name="LineId" Type="nvarchar(max)" />
+          <Property Name="PersonContactId" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="MemberCar">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Account" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="LicensePlate" Type="varchar" MaxLength="16" Nullable="false" />
+          <Property Name="CarCategory" Type="int" Nullable="false" />
+          <Property Name="IP" Type="varchar" MaxLength="15" />
+          <Property Name="CreateDate" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="MemberCoupon">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Code" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="UseMallId" Type="int" />
+          <Property Name="Account" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="Remark" Type="nvarchar" MaxLength="128" />
+          <Property Name="IsUsed" Type="bit" Nullable="false" />
+          <Property Name="UsedDate" Type="datetime" />
+          <Property Name="CreateDate" Type="datetime" Nullable="false" />
+          <Property Name="Status" Type="varchar(max)" Nullable="false" />
+        </EntityType>
+        <EntityType Name="MemberCoupon_Log">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Code" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="UseMallId" Type="int" />
+          <Property Name="Account" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="Remark" Type="nvarchar" MaxLength="128" />
+          <Property Name="IsUsed" Type="bit" Nullable="false" />
+          <Property Name="UsedDate" Type="datetime" />
+          <Property Name="CreateDate" Type="datetime" Nullable="false" />
+          <Property Name="Status" Type="varchar" MaxLength="10" Nullable="false" />
+        </EntityType>
+        <EntityType Name="MemberDevice">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Account" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="DeviceToken" Type="varchar" MaxLength="500" Nullable="false" />
+          <Property Name="PushNotify" Type="bit" Nullable="false" />
+          <Property Name="LastActivateDate" Type="datetime" />
+        </EntityType>
+        <EntityType Name="MemberNewIdentity">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Account" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="Email" Type="varchar" MaxLength="100" />
+          <Property Name="Cellphone" Type="varchar" MaxLength="20" />
+          <Property Name="Status" Type="bit" Nullable="false" />
+          <Property Name="Validcode" Type="varchar" MaxLength="200" />
+          <Property Name="Validtoken" Type="varchar" MaxLength="200" />
+        </EntityType>
+        <EntityType Name="MemberPhoneFight">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Account" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="Cellphone" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="CreateDate" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="MemberReceive">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Account" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="Receiver" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="ZipCode" Type="varchar" MaxLength="5" />
+          <Property Name="City" Type="nvarchar" MaxLength="50" />
+          <Property Name="Area" Type="nvarchar" MaxLength="50" />
+          <Property Name="Road" Type="nvarchar" MaxLength="50" />
+          <Property Name="Address" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="Cellphone" Type="varchar" MaxLength="20" Nullable="false" />
+        </EntityType>
+        <EntityType Name="MemberSocialIdentity">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Account" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="FbId" Type="varchar" MaxLength="100" />
+          <Property Name="GeId" Type="varchar" MaxLength="100" />
+          <Property Name="Status" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="MemberTokenList">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Account" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="Token" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="StartDateTime" Type="datetime" Nullable="false" />
+          <Property Name="EndDateTime" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Message">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Title" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Body" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Data" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="TriggerDate" Type="datetime" />
+          <Property Name="DeviceToken" Type="nvarchar" MaxLength="500" />
+          <Property Name="ResponseCode" Type="nvarchar" MaxLength="50" />
+          <Property Name="ResponseResult" Type="nvarchar" MaxLength="300" />
+          <Property Name="CreateDate" Type="datetime" Nullable="false" />
+          <Property Name="PushDate" Type="datetime" />
+          <Property Name="ReadDate" Type="datetime" />
+          <Property Name="Status" Type="varchar" MaxLength="20" Nullable="false" />
+        </EntityType>
+        <EntityType Name="MessageTask">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Title" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Body" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Data" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="BookingDate" Type="datetime" />
+          <Property Name="TriggerDate" Type="datetime" />
+          <Property Name="FinalDate" Type="datetime" />
+          <Property Name="MallId" Type="int" />
+          <Property Name="Status" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="PushTotal" Type="int" />
+          <Property Name="PushSuccessTotal" Type="int" />
+        </EntityType>
+        <EntityType Name="Parameter">
+          <Key>
+            <PropertyRef Name="ValueKey" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ValueKey" Type="varchar" MaxLength="36" Nullable="false" />
+          <Property Name="Description" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="Value" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="ValueFlag" Type="int" Nullable="false" />
+          <Property Name="ParentKey" Type="varchar" MaxLength="36" />
+          <Property Name="Sort" Type="int" Nullable="false" />
+          <Property Name="Status" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ParkingOrder">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Account" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="LicensePlate" Type="varchar" MaxLength="16" Nullable="false" />
+          <Property Name="InvoiceObtainType" Type="int" Nullable="false" />
+          <Property Name="MobileCarrier" Type="char" MaxLength="8" />
+          <Property Name="WelfareCode" Type="varchar" MaxLength="16" />
+          <Property Name="ParkingOrderNo" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="TransactionId" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="EntranceId" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="MallId" Type="int" Nullable="false" />
+          <Property Name="InvoiceNo" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="InvoiceRandomNum" Type="nvarchar" MaxLength="4" Nullable="false" />
+          <Property Name="CompanyTaxCode" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="ActualAmount" Type="int" Nullable="false" />
+          <Property Name="BillingStartTime" Type="datetime" Nullable="false" />
+          <Property Name="BillingEndTime" Type="datetime" Nullable="false" />
+          <Property Name="PayType" Type="int" Nullable="false" />
+          <Property Name="IP" Type="varchar" MaxLength="15" />
+          <Property Name="CreateDate" Type="datetime" Nullable="false" />
+          <Property Name="EditDate" Type="datetime" Nullable="false" />
+          <Property Name="Status" Type="int" Nullable="false" />
+          <Property Name="ParkingPositionData" Type="nvarchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ParkingOrder_Log">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Account" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="LicensePlate" Type="varchar" MaxLength="16" Nullable="false" />
+          <Property Name="InvoiceObtainType" Type="int" Nullable="false" />
+          <Property Name="MobileCarrier" Type="char" MaxLength="8" />
+          <Property Name="WelfareCode" Type="varchar" MaxLength="16" />
+          <Property Name="ParkingOrderNo" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="TransactionId" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="EntranceId" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="MallId" Type="int" Nullable="false" />
+          <Property Name="InvoiceNo" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="InvoiceRandomNum" Type="nvarchar" MaxLength="4" Nullable="false" />
+          <Property Name="CompanyTaxCode" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="ActualAmount" Type="int" Nullable="false" />
+          <Property Name="BillingStartTime" Type="datetime" Nullable="false" />
+          <Property Name="BillingEndTime" Type="datetime" Nullable="false" />
+          <Property Name="PayType" Type="int" Nullable="false" />
+          <Property Name="IP" Type="varchar" MaxLength="15" />
+          <Property Name="CreateDate" Type="datetime" Nullable="false" />
+          <Property Name="Status" Type="int" Nullable="false" />
+          <Property Name="Description" Type="nvarchar" MaxLength="50" />
+          <Property Name="ParkingPositionData" Type="nvarchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PushCommand">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Command" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="CommanderId" Type="int" Nullable="false" />
+          <Property Name="CreateDate" Type="datetime" Nullable="false" />
+          <Property Name="ExecuteDate" Type="datetime" />
+          <Property Name="Status" Type="varchar" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="PushDevice">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="MessageTaskId" Type="int" Nullable="false" />
+          <Property Name="DeviceToken" Type="nvarchar" MaxLength="500" Nullable="false" />
+          <Property Name="ResponseCode" Type="nvarchar" MaxLength="50" />
+          <Property Name="ResponseResult" Type="nvarchar" MaxLength="300" />
+          <Property Name="CreateDate" Type="datetime" Nullable="false" />
+          <Property Name="PushDate" Type="datetime" />
+          <Property Name="ReadDate" Type="datetime" />
+          <Property Name="Status" Type="nvarchar" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="PushImport">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="MessageTaskId" Type="int" Nullable="false" />
+          <Property Name="FileLoaction" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="FileName" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="Extension" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="OriginalFileName" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="OriginalExtension" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="CreateDate" Type="datetime" Nullable="false" />
+          <Property Name="ImportDate" Type="datetime" />
+          <Property Name="EntityStatus" Type="tinyint" Nullable="false" />
+        </EntityType>
+        <EntityType Name="SalesOrder">
+          <Key>
+            <PropertyRef Name="SalesOrderNo" />
+          </Key>
+          <Property Name="SalesOrderNo" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="Account" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="CreateDate" Type="datetime" Nullable="false" />
+          <Property Name="PaymentType" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="PostageType" Type="varchar" MaxLength="10" />
+          <Property Name="Price" Type="decimal" Precision="15" Scale="4" Nullable="false" />
+          <Property Name="CreatePrice" Type="decimal" Precision="15" Scale="4" Nullable="false" />
+          <Property Name="Amount" Type="int" Nullable="false" />
+          <Property Name="HappyGoCardNo" Type="varchar" MaxLength="50" />
+          <Property Name="UseCouponPrice" Type="decimal" Precision="15" Scale="4" />
+          <Property Name="UseCouponCode" Type="varchar" MaxLength="50" />
+          <Property Name="GetCouponCode" Type="varchar" MaxLength="50" />
+          <Property Name="UseCashPoint" Type="decimal" Precision="15" Scale="4" />
+          <Property Name="GetCashPoint" Type="decimal" Precision="15" Scale="4" />
+          <Property Name="UseDiscountPrice" Type="decimal" Precision="15" Scale="4" />
+          <Property Name="UseHappyGoPoint" Type="decimal" Precision="15" Scale="4" />
+          <Property Name="GetHappyGoPoint" Type="decimal" Precision="15" Scale="4" />
+          <Property Name="Postage" Type="decimal" Precision="15" Scale="4" />
+          <Property Name="ReceiverName" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="ReceiverPrefixTelephoneAM" Type="varchar" MaxLength="5" />
+          <Property Name="ReceiverTelephoneAM" Type="varchar" MaxLength="20" />
+          <Property Name="ReceiverExtAM" Type="varchar" MaxLength="8" />
+          <Property Name="ReceiverPrefixTelephonePM" Type="varchar" MaxLength="5" />
+          <Property Name="ReceiverTelephonePM" Type="varchar" MaxLength="20" />
+          <Property Name="ReceiverExtPM" Type="varchar" MaxLength="8" />
+          <Property Name="ReceiverCellPhone" Type="varchar" MaxLength="20" />
+          <Property Name="ReceiverEmail" Type="varchar" MaxLength="100" />
+          <Property Name="ReceiverZipCode" Type="varchar" MaxLength="5" />
+          <Property Name="ReceiverCity" Type="nvarchar" MaxLength="50" />
+          <Property Name="ReceiverArea" Type="nvarchar" MaxLength="50" />
+          <Property Name="ReceiverRoad" Type="nvarchar" MaxLength="50" />
+          <Property Name="ReceiverAddress" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="ReceiverNote" Type="nvarchar" MaxLength="200" />
+          <Property Name="ShipmentNo" Type="varchar" MaxLength="50" />
+          <Property Name="ShipmentStatus" Type="nvarchar" MaxLength="20" />
+          <Property Name="ShipmentDate" Type="datetime" />
+          <Property Name="IsDonate" Type="bit" />
+          <Property Name="NPOBAN" Type="varchar" MaxLength="20" />
+          <Property Name="CarrierId" Type="varchar" MaxLength="20" />
+          <Property Name="ReceiptNo" Type="varchar" MaxLength="10" />
+          <Property Name="ReceiptComapnyNo" Type="varchar" MaxLength="8" />
+          <Property Name="ReceiptCompanyTitle" Type="nvarchar" MaxLength="50" />
+          <Property Name="ReceiptName" Type="nvarchar" MaxLength="100" />
+          <Property Name="ReceiptType" Type="varchar" MaxLength="30" Nullable="false" />
+          <Property Name="ReceiptZipCode" Type="varchar" MaxLength="5" />
+          <Property Name="ReceiptCity" Type="nvarchar" MaxLength="50" />
+          <Property Name="ReceiptArea" Type="nvarchar" MaxLength="50" />
+          <Property Name="ReceiptRoad" Type="nvarchar" MaxLength="50" />
+          <Property Name="ReceiptAddress" Type="nvarchar" MaxLength="200" />
+          <Property Name="ReceiptStatus" Type="nvarchar" MaxLength="20" />
+          <Property Name="PayerName" Type="nvarchar" MaxLength="50" />
+          <Property Name="PayerPrefixTelephoneAM" Type="varchar" MaxLength="5" />
+          <Property Name="PayerTelephoneAM" Type="varchar" MaxLength="20" />
+          <Property Name="PayerExtAM" Type="varchar" MaxLength="8" />
+          <Property Name="PayerPrefixTelephonePM" Type="varchar" MaxLength="5" />
+          <Property Name="PayerTelephonePM" Type="varchar" MaxLength="20" />
+          <Property Name="PayerExtPM" Type="varchar" MaxLength="8" />
+          <Property Name="PayerCellPhone" Type="varchar" MaxLength="20" />
+          <Property Name="PayerCity" Type="nvarchar" MaxLength="50" />
+          <Property Name="PayerArea" Type="nvarchar" MaxLength="50" />
+          <Property Name="PayerZipCode" Type="varchar" MaxLength="5" />
+          <Property Name="PayerRoad" Type="nvarchar" MaxLength="50" />
+          <Property Name="PayerAddress" Type="nvarchar" MaxLength="200" />
+          <Property Name="PayAccount" Type="varchar" MaxLength="50" />
+          <Property Name="PayStatus" Type="nvarchar" MaxLength="20" />
+          <Property Name="PayPrice" Type="decimal" Precision="15" Scale="4" />
+          <Property Name="PayTime" Type="datetime" />
+          <Property Name="PayAuthCode" Type="varchar" MaxLength="50" />
+          <Property Name="PayResault" Type="nvarchar" MaxLength="200" />
+          <Property Name="Status" Type="varchar" MaxLength="10" />
+        </EntityType>
+        <EntityType Name="SalesOrder_Log">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="SalesOrderNo" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="Account" Type="varchar" MaxLength="100" />
+          <Property Name="CreateDate" Type="datetime" />
+          <Property Name="PaymentType" Type="varchar" MaxLength="10" />
+          <Property Name="PostageType" Type="varchar" MaxLength="10" />
+          <Property Name="Price" Type="decimal" Precision="15" Scale="4" />
+          <Property Name="CreatePrice" Type="decimal" Precision="15" Scale="4" />
+          <Property Name="Amount" Type="int" />
+          <Property Name="HappyGoCardNo" Type="varchar" MaxLength="50" />
+          <Property Name="UseCouponPrice" Type="decimal" Precision="15" Scale="4" />
+          <Property Name="UseCouponCode" Type="varchar" MaxLength="50" />
+          <Property Name="GetCouponCode" Type="varchar" MaxLength="50" />
+          <Property Name="UseCashPoint" Type="decimal" Precision="15" Scale="4" />
+          <Property Name="GetCashPoint" Type="decimal" Precision="15" Scale="4" />
+          <Property Name="UseDiscountPrice" Type="decimal" Precision="15" Scale="4" />
+          <Property Name="UseHappyGoPoint" Type="decimal" Precision="15" Scale="4" />
+          <Property Name="GetHappyGoPoint" Type="decimal" Precision="15" Scale="4" />
+          <Property Name="Postage" Type="decimal" Precision="15" Scale="4" />
+          <Property Name="ReceiverName" Type="nvarchar" MaxLength="100" />
+          <Property Name="ReceiverAreaAM" Type="varchar" MaxLength="5" />
+          <Property Name="ReceiverTelePhoneAM" Type="varchar" MaxLength="20" />
+          <Property Name="ReceiverExtAM" Type="varchar" MaxLength="8" />
+          <Property Name="ReceiverAreaPM" Type="varchar" MaxLength="5" />
+          <Property Name="ReceiverTelePhonePM" Type="varchar" MaxLength="20" />
+          <Property Name="ReceiverExtPM" Type="varchar" MaxLength="8" />
+          <Property Name="ReceiverCellPhone" Type="varchar" MaxLength="20" />
+          <Property Name="ReceiverEmail" Type="varchar" MaxLength="100" />
+          <Property Name="ReceiverZipCode" Type="varchar" MaxLength="5" />
+          <Property Name="ReceiverCity" Type="nvarchar" MaxLength="50" />
+          <Property Name="ReceiverArea" Type="nvarchar" MaxLength="50" />
+          <Property Name="ReceiverRoad" Type="nvarchar" MaxLength="50" />
+          <Property Name="ReceiverAddress" Type="nvarchar" MaxLength="50" />
+          <Property Name="ReceiverNote" Type="nvarchar" MaxLength="200" />
+          <Property Name="ShipmentNo" Type="varchar" MaxLength="50" />
+          <Property Name="ShipmentStatus" Type="nvarchar" MaxLength="20" />
+          <Property Name="ShipmentDate" Type="datetime" />
+          <Property Name="IsDonate" Type="bit" />
+          <Property Name="NPOBAN" Type="varchar" MaxLength="20" />
+          <Property Name="CarrierId" Type="varchar" MaxLength="20" />
+          <Property Name="ReceiptNo" Type="varchar" MaxLength="10" />
+          <Property Name="ReceiptComapnyNo" Type="varchar" MaxLength="8" />
+          <Property Name="ReceiptNme" Type="nvarchar" MaxLength="100" />
+          <Property Name="ReceiptType" Type="varchar" MaxLength="10" />
+          <Property Name="ReceiptZipCode" Type="varchar" MaxLength="50" />
+          <Property Name="ReceiptCity" Type="nvarchar" MaxLength="50" />
+          <Property Name="ReceiptArea" Type="nvarchar" MaxLength="50" />
+          <Property Name="ReceiptRoad" Type="nvarchar" MaxLength="50" />
+          <Property Name="ReceiptAddress" Type="nvarchar" MaxLength="200" />
+          <Property Name="ReceiptStatus" Type="nvarchar" MaxLength="20" />
+          <Property Name="PayerName" Type="nvarchar" MaxLength="50" />
+          <Property Name="PayerAreaAM" Type="varchar" MaxLength="5" />
+          <Property Name="PayerTelephoneAM" Type="varchar" MaxLength="20" />
+          <Property Name="PayerExtAM" Type="varchar" MaxLength="8" />
+          <Property Name="PayerAreaPM" Type="varchar" MaxLength="5" />
+          <Property Name="PayerTelephonePM" Type="varchar" MaxLength="20" />
+          <Property Name="PayerExtPM" Type="varchar" MaxLength="8" />
+          <Property Name="PayerCellPhone" Type="varchar" MaxLength="20" />
+          <Property Name="PayerCity" Type="nvarchar" MaxLength="50" />
+          <Property Name="PayerArea" Type="nvarchar" MaxLength="50" />
+          <Property Name="PayerZipCode" Type="varchar" MaxLength="5" />
+          <Property Name="PayerRoad" Type="nvarchar" MaxLength="50" />
+          <Property Name="PayerAddress" Type="nvarchar" MaxLength="200" />
+          <Property Name="PayAccount" Type="varchar" MaxLength="50" />
+          <Property Name="PayStatus" Type="nvarchar" MaxLength="20" />
+          <Property Name="PayPrice" Type="decimal" Precision="15" Scale="4" />
+          <Property Name="PayTime" Type="datetime" />
+          <Property Name="PayAuthCode" Type="varchar" MaxLength="50" />
+          <Property Name="PayResault" Type="nvarchar" MaxLength="200" />
+          <Property Name="Status" Type="varchar" MaxLength="10" />
+          <Property Name="Description" Type="nvarchar" MaxLength="50" />
+          <Property Name="LogCreateDate" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="SmsSubmit_log">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="SysId" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="SrcAddress" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="DestAddress" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="SmsBody" Type="nvarchar" MaxLength="1000" Nullable="false" />
+          <Property Name="ExpiryMinutes" Type="varchar" MaxLength="10" />
+          <Property Name="LongSmsFlag" Type="varchar" MaxLength="5" />
+          <Property Name="FlashFlag" Type="varchar" MaxLength="5" />
+          <Property Name="DrFlag" Type="varchar" MaxLength="5" />
+          <Property Name="FirstFailFlag" Type="varchar" MaxLength="5" />
+          <Property Name="ResultCode" Type="char" MaxLength="5" />
+          <Property Name="ResultText" Type="nvarchar" MaxLength="256" />
+          <Property Name="MessageId" Type="varchar" MaxLength="25" />
+          <Property Name="CreateDate" Type="datetime" Nullable="false" />
+          <Property Name="IP" Type="varchar" MaxLength="15" />
+        </EntityType>
+        <EntityType Name="Temp_Member">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="MemberId" Type="bigint" />
+          <Property Name="Name" Type="nvarchar" MaxLength="100" />
+          <Property Name="Gender" Type="varchar" MaxLength="10" />
+          <Property Name="Birthday" Type="datetime" />
+          <Property Name="ROCId" Type="varchar" MaxLength="20" />
+          <Property Name="RealVerifyDate" Type="datetime" />
+          <Property Name="EditDate" Type="datetime" />
+        </EntityType>
+        <EntityType Name="WhiteList">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Domain" Type="varchar" MaxLength="500" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_Apply_Member">
+          <End Role="Member" Type="Self.Member" Multiplicity="1" />
+          <End Role="Apply" Type="Self.Apply" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="Account" />
+            </Principal>
+            <Dependent Role="Apply">
+              <PropertyRef Name="Account" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CashCoupon_Member">
+          <End Role="Member" Type="Self.Member" Multiplicity="0..1" />
+          <End Role="CashPoint" Type="Self.CashPoint" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="Account" />
+            </Principal>
+            <Dependent Role="CashPoint">
+              <PropertyRef Name="Account" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_District_City">
+          <End Role="City" Type="Self.City" Multiplicity="1" />
+          <End Role="Area" Type="Self.Area" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="City">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Area">
+              <PropertyRef Name="CityId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Member_Log_Member">
+          <End Role="Member" Type="Self.Member" Multiplicity="0..1" />
+          <End Role="Member_Log" Type="Self.Member_Log" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="Account" />
+            </Principal>
+            <Dependent Role="Member_Log">
+              <PropertyRef Name="Account" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_MemberCar_Member">
+          <End Role="Member" Type="Self.Member" Multiplicity="1" />
+          <End Role="MemberCar" Type="Self.MemberCar" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="Account" />
+            </Principal>
+            <Dependent Role="MemberCar">
+              <PropertyRef Name="Account" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_MemberDevice_Member">
+          <End Role="Member" Type="Self.Member" Multiplicity="1" />
+          <End Role="MemberDevice" Type="Self.MemberDevice" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="Account" />
+            </Principal>
+            <Dependent Role="MemberDevice">
+              <PropertyRef Name="Account" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_MemberReceive_Member">
+          <End Role="Member" Type="Self.Member" Multiplicity="1" />
+          <End Role="MemberReceive" Type="Self.MemberReceive" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="Account" />
+            </Principal>
+            <Dependent Role="MemberReceive">
+              <PropertyRef Name="Account" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Order_log_Order">
+          <End Role="SalesOrder" Type="Self.SalesOrder" Multiplicity="1" />
+          <End Role="SalesOrder_Log" Type="Self.SalesOrder_Log" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SalesOrder">
+              <PropertyRef Name="SalesOrderNo" />
+            </Principal>
+            <Dependent Role="SalesOrder_Log">
+              <PropertyRef Name="SalesOrderNo" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Order_Member">
+          <End Role="Member" Type="Self.Member" Multiplicity="1" />
+          <End Role="SalesOrder" Type="Self.SalesOrder" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="Account" />
+            </Principal>
+            <Dependent Role="SalesOrder">
+              <PropertyRef Name="Account" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ParkingOrder_Member">
+          <End Role="Member" Type="Self.Member" Multiplicity="1" />
+          <End Role="ParkingOrder" Type="Self.ParkingOrder" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="Account" />
+            </Principal>
+            <Dependent Role="ParkingOrder">
+              <PropertyRef Name="Account" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PushDevice_MessageTask">
+          <End Role="MessageTask" Type="Self.MessageTask" Multiplicity="1" />
+          <End Role="PushDevice" Type="Self.PushDevice" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MessageTask">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="PushDevice">
+              <PropertyRef Name="MessageTaskId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PushImport_MessageTask">
+          <End Role="MessageTask" Type="Self.MessageTask" Multiplicity="1" />
+          <End Role="PushImport" Type="Self.PushImport" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MessageTask">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="PushImport">
+              <PropertyRef Name="MessageTaskId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="FEDSMBRModelStoreContainer">
+          <EntitySet Name="ActionToken" EntityType="Self.ActionToken" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Application" EntityType="Self.Application" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ApplicationTokenList" EntityType="Self.ApplicationTokenList" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Apply" EntityType="Self.Apply" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AppVersion" EntityType="Self.AppVersion" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Area" EntityType="Self.Area" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CashPoint" EntityType="Self.CashPoint" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CashPoint_Log" EntityType="Self.CashPoint_Log" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CheckMember_Log" EntityType="Self.CheckMember_Log" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="City" EntityType="Self.City" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Coupon" EntityType="Self.Coupon" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ErrorLog" EntityType="Self.ErrorLog" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="HappyGoCard" EntityType="Self.HappyGoCard" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="HappyGoCard_Log" EntityType="Self.HappyGoCard_Log" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Member" EntityType="Self.Member" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Member_Log" EntityType="Self.Member_Log" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MemberCar" EntityType="Self.MemberCar" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MemberCoupon" EntityType="Self.MemberCoupon" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MemberCoupon_Log" EntityType="Self.MemberCoupon_Log" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MemberDevice" EntityType="Self.MemberDevice" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MemberNewIdentity" EntityType="Self.MemberNewIdentity" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MemberPhoneFight" EntityType="Self.MemberPhoneFight" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MemberReceive" EntityType="Self.MemberReceive" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MemberSocialIdentity" EntityType="Self.MemberSocialIdentity" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MemberTokenList" EntityType="Self.MemberTokenList" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Message" EntityType="Self.Message" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MessageTask" EntityType="Self.MessageTask" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Parameter" EntityType="Self.Parameter" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ParkingOrder" EntityType="Self.ParkingOrder" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ParkingOrder_Log" EntityType="Self.ParkingOrder_Log" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PushCommand" EntityType="Self.PushCommand" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PushDevice" EntityType="Self.PushDevice" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PushImport" EntityType="Self.PushImport" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="SalesOrder" EntityType="Self.SalesOrder" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="SalesOrder_Log" EntityType="Self.SalesOrder_Log" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="SmsSubmit_log" EntityType="Self.SmsSubmit_log" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Temp_Member" EntityType="Self.Temp_Member" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="WhiteList" EntityType="Self.WhiteList" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_Apply_Member" Association="Self.FK_Apply_Member">
+            <End Role="Member" EntitySet="Member" />
+            <End Role="Apply" EntitySet="Apply" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CashCoupon_Member" Association="Self.FK_CashCoupon_Member">
+            <End Role="Member" EntitySet="Member" />
+            <End Role="CashPoint" EntitySet="CashPoint" />
+          </AssociationSet>
+          <AssociationSet Name="FK_District_City" Association="Self.FK_District_City">
+            <End Role="City" EntitySet="City" />
+            <End Role="Area" EntitySet="Area" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Member_Log_Member" Association="Self.FK_Member_Log_Member">
+            <End Role="Member" EntitySet="Member" />
+            <End Role="Member_Log" EntitySet="Member_Log" />
+          </AssociationSet>
+          <AssociationSet Name="FK_MemberCar_Member" Association="Self.FK_MemberCar_Member">
+            <End Role="Member" EntitySet="Member" />
+            <End Role="MemberCar" EntitySet="MemberCar" />
+          </AssociationSet>
+          <AssociationSet Name="FK_MemberDevice_Member" Association="Self.FK_MemberDevice_Member">
+            <End Role="Member" EntitySet="Member" />
+            <End Role="MemberDevice" EntitySet="MemberDevice" />
+          </AssociationSet>
+          <AssociationSet Name="FK_MemberReceive_Member" Association="Self.FK_MemberReceive_Member">
+            <End Role="Member" EntitySet="Member" />
+            <End Role="MemberReceive" EntitySet="MemberReceive" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Order_log_Order" Association="Self.FK_Order_log_Order">
+            <End Role="SalesOrder" EntitySet="SalesOrder" />
+            <End Role="SalesOrder_Log" EntitySet="SalesOrder_Log" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Order_Member" Association="Self.FK_Order_Member">
+            <End Role="Member" EntitySet="Member" />
+            <End Role="SalesOrder" EntitySet="SalesOrder" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ParkingOrder_Member" Association="Self.FK_ParkingOrder_Member">
+            <End Role="Member" EntitySet="Member" />
+            <End Role="ParkingOrder" EntitySet="ParkingOrder" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PushDevice_MessageTask" Association="Self.FK_PushDevice_MessageTask">
+            <End Role="MessageTask" EntitySet="MessageTask" />
+            <End Role="PushDevice" EntitySet="PushDevice" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PushImport_MessageTask" Association="Self.FK_PushImport_MessageTask">
+            <End Role="MessageTask" EntitySet="MessageTask" />
+            <End Role="PushImport" EntitySet="PushImport" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="FEDSMBRModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="ActionToken">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Account" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Token" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Expire" Type="DateTime" Precision="3" />
+          <Property Name="Used" Type="Boolean" />
+          <Property Name="Type" Type="Int32" />
+        </EntityType>
+        <EntityType Name="Application">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ApId" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Password" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="ApName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Status" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Token" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Expire" Type="DateTime" Precision="3" />
+          <Property Name="JoinCallbackUrl" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="ApplicationTokenList">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ApId" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Token" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="StartDateTime" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="EndDateTime" Type="DateTime" Nullable="false" Precision="3" />
+        </EntityType>
+        <EntityType Name="Apply">
+          <Key>
+            <PropertyRef Name="Account" />
+          </Key>
+          <Property Name="Account" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="EventNo" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="ApId" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="Name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Phone" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="IP" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="Description" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Member" Relationship="Self.FK_Apply_Member" FromRole="Apply" ToRole="Member" />
+        </EntityType>
+        <EntityType Name="AppVersion">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="OS" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Version" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Expire" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityType Name="Area">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CityId" Type="Int32" Nullable="false" />
+          <Property Name="ZipCode" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Name" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Status" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="City" Relationship="Self.FK_District_City" FromRole="Area" ToRole="City" />
+        </EntityType>
+        <EntityType Name="CashPoint">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="BillOrderNo" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="SalesOrderNo" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="Account" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="OriginalCashPoint" Type="Decimal" Precision="15" Scale="4" Nullable="false" />
+          <Property Name="RemainCashPoint" Type="Decimal" Precision="15" Scale="4" Nullable="false" />
+          <Property Name="Description" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Type" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="EventNo" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="StartDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="EndDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Remark" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="Status" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Member" Relationship="Self.FK_CashCoupon_Member" FromRole="CashPoint" ToRole="Member" />
+        </EntityType>
+        <EntityType Name="CashPoint_Log">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="BillOrderNo" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="SalesOrderNo" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="EventNo" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="Description" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Type" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="Account" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="UseCashPoint" Type="Decimal" Precision="15" Scale="4" Nullable="false" />
+          <Property Name="CreateOn" Type="DateTime" Nullable="false" Precision="3" />
+        </EntityType>
+        <EntityType Name="CheckMember_Log">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Type" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="RocId" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="Cellphone" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="Token" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Result" Type="Boolean" Nullable="false" />
+          <Property Name="Message" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+        </EntityType>
+        <EntityType Name="City">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Status" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Area" Relationship="Self.FK_District_City" FromRole="City" ToRole="Area" />
+        </EntityType>
+        <EntityType Name="Coupon">
+          <Key>
+            <PropertyRef Name="Code" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Code" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="MallId" Type="Int32" />
+          <Property Name="Title" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="UseStartDate" Type="DateTime" Precision="3" />
+          <Property Name="UseEndDate" Type="DateTime" Precision="3" />
+          <Property Name="Price" Type="Decimal" Precision="15" Scale="0" Nullable="false" />
+          <Property Name="Kind" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="EventNo" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="LimitPrice" Type="Decimal" Precision="15" Scale="0" Nullable="false" />
+          <Property Name="UseLimit" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="PrintInformation" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Status" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="Remark" Type="String" MaxLength="128" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="ErrorLog">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Url" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="ErrorMessage" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+        </EntityType>
+        <EntityType Name="HappyGoCard">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="LoyaltyId" Type="String" MaxLength="13" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="HgpId" Type="String" MaxLength="32" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Account" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="ROCId" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="Password" Type="String" MaxLength="128" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="IP" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="Muid" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="PhoneValidCode" Type="String" MaxLength="6" FixedLength="false" Unicode="false" />
+          <Property Name="PhoneValidExpire" Type="DateTime" Precision="3" />
+          <Property Name="PhoneValidDate" Type="DateTime" Precision="3" />
+          <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="EditDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Status" Type="Int32" Nullable="false" />
+          <Property Name="PublicKey" Type="String" MaxLength="1024" FixedLength="false" Unicode="false" />
+          <Property Name="FailedCount" Type="Int32" Nullable="false" />
+          <Property Name="IsLockout" Type="Boolean" Nullable="false" />
+        </EntityType>
+        <EntityType Name="HappyGoCard_Log">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="LoyaltyId" Type="String" MaxLength="13" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="HgpId" Type="String" MaxLength="32" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Account" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="ROCId" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="Password" Type="String" MaxLength="128" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="IP" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="Muid" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="PhoneValidCode" Type="String" MaxLength="6" FixedLength="false" Unicode="false" />
+          <Property Name="PhoneValidExpire" Type="DateTime" Precision="3" />
+          <Property Name="PhoneValidDate" Type="DateTime" Precision="3" />
+          <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Description" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="PublicKey" Type="String" MaxLength="1024" FixedLength="false" Unicode="false" />
+          <Property Name="FailedCount" Type="Int32" />
+          <Property Name="IsLockout" Type="Boolean" />
+        </EntityType>
+        <EntityType Name="Member">
+          <Key>
+            <PropertyRef Name="Account" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Account" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="FbId" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="GeId" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Password" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Gender" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Birthday" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Cellphone" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="HappyGoCardNo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ROCId" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="ZipCode" Type="String" MaxLength="5" FixedLength="false" Unicode="false" />
+          <Property Name="City" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Area" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Road" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Address" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="NotifySMS" Type="Int32" Nullable="false" />
+          <Property Name="NotifyDM" Type="Int32" Nullable="false" />
+          <Property Name="ApId" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="EventNo" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="ValidCode" Type="Guid" />
+          <Property Name="ValidExpire" Type="DateTime" Precision="3" />
+          <Property Name="ValidDate" Type="DateTime" Precision="3" />
+          <Property Name="IP" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="EditDate" Type="DateTime" Precision="3" />
+          <Property Name="PhoneValidCode" Type="String" MaxLength="6" FixedLength="false" Unicode="false" />
+          <Property Name="PhoneValidExpire" Type="DateTime" Precision="3" />
+          <Property Name="PhoneValidDate" Type="DateTime" Precision="3" />
+          <Property Name="PhoneValidToken" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="PhoneValidTokenExpire" Type="DateTime" Precision="3" />
+          <Property Name="Status" Type="Int32" />
+          <Property Name="MobileCarrier" Type="String" MaxLength="8" FixedLength="true" Unicode="false" />
+          <Property Name="IsRealVerify" Type="Boolean" Nullable="false" />
+          <Property Name="RealVerifyDate" Type="DateTime" Precision="3" />
+          <Property Name="IsEnable" Type="Boolean" Nullable="false" />
+          <Property Name="IsAgree" Type="Boolean" Nullable="false" />
+          <Property Name="IsAgreeDate" Type="DateTime" Precision="3" />
+          <Property Name="THappyGoCardNo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="HgpId" Type="String" MaxLength="32" FixedLength="false" Unicode="false" />
+          <Property Name="IsVerifyHappyGo" Type="Boolean" Nullable="false" />
+          <Property Name="IsAgreeHg" Type="Boolean" Nullable="false" />
+          <Property Name="IsAgreeHgDate" Type="DateTime" Precision="3" />
+          <Property Name="LineId" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="PersonContactId" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Apply" Relationship="Self.FK_Apply_Member" FromRole="Member" ToRole="Apply" />
+          <NavigationProperty Name="CashPoint" Relationship="Self.FK_CashCoupon_Member" FromRole="Member" ToRole="CashPoint" />
+          <NavigationProperty Name="Member_Log" Relationship="Self.FK_Member_Log_Member" FromRole="Member" ToRole="Member_Log" />
+          <NavigationProperty Name="MemberCar" Relationship="Self.FK_MemberCar_Member" FromRole="Member" ToRole="MemberCar" />
+          <NavigationProperty Name="MemberDevice" Relationship="Self.FK_MemberDevice_Member" FromRole="Member" ToRole="MemberDevice" />
+          <NavigationProperty Name="MemberReceive" Relationship="Self.FK_MemberReceive_Member" FromRole="Member" ToRole="MemberReceive" />
+          <NavigationProperty Name="SalesOrder" Relationship="Self.FK_Order_Member" FromRole="Member" ToRole="SalesOrder" />
+          <NavigationProperty Name="ParkingOrder" Relationship="Self.FK_ParkingOrder_Member" FromRole="Member" ToRole="ParkingOrder" />
+        </EntityType>
+        <EntityType Name="Member_Log">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FbId" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="GeId" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Account" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Password" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Gender" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Birthday" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Cellphone" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="HappyGoCardNo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ROCId" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="ZipCode" Type="String" MaxLength="5" FixedLength="false" Unicode="false" />
+          <Property Name="City" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Area" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Road" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Address" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="NotifySMS" Type="Int32" Nullable="false" />
+          <Property Name="NotifyDM" Type="Int32" Nullable="false" />
+          <Property Name="ApId" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="EventNo" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="ValidCode" Type="Guid" />
+          <Property Name="ValidExpire" Type="DateTime" Precision="3" />
+          <Property Name="ValidDate" Type="DateTime" Precision="3" />
+          <Property Name="IP" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="Description" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="EditDate" Type="DateTime" Precision="3" />
+          <Property Name="PhoneValidCode" Type="String" MaxLength="6" FixedLength="false" Unicode="false" />
+          <Property Name="PhoneValidExpire" Type="DateTime" Precision="3" />
+          <Property Name="PhoneValidDate" Type="DateTime" Precision="3" />
+          <Property Name="PhoneValidToken" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="PhoneValidTokenExpire" Type="DateTime" Precision="3" />
+          <Property Name="Status" Type="Int32" />
+          <Property Name="MobileCarrier" Type="String" MaxLength="8" FixedLength="true" Unicode="false" />
+          <Property Name="IsRealVerify" Type="Boolean" Nullable="false" />
+          <Property Name="RealVerifyDate" Type="DateTime" Precision="3" />
+          <Property Name="IsEnable" Type="Boolean" Nullable="false" />
+          <Property Name="IsAgree" Type="Boolean" Nullable="false" />
+          <Property Name="IsAgreeDate" Type="DateTime" Precision="3" />
+          <Property Name="THappyGoCardNo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="HgpId" Type="String" MaxLength="32" FixedLength="false" Unicode="false" />
+          <Property Name="IsVerifyHappyGo" Type="Boolean" />
+          <Property Name="IsAgreeHg" Type="Boolean" />
+          <Property Name="IsAgreeHgDate" Type="DateTime" Precision="3" />
+          <Property Name="LineId" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="PersonContactId" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Member" Relationship="Self.FK_Member_Log_Member" FromRole="Member_Log" ToRole="Member" />
+        </EntityType>
+        <EntityType Name="MemberCar">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Account" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="LicensePlate" Type="String" MaxLength="16" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="CarCategory" Type="Int32" Nullable="false" />
+          <Property Name="IP" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="Member" Relationship="Self.FK_MemberCar_Member" FromRole="MemberCar" ToRole="Member" />
+        </EntityType>
+        <EntityType Name="MemberCoupon">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Code" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="UseMallId" Type="Int32" />
+          <Property Name="Account" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Remark" Type="String" MaxLength="128" FixedLength="false" Unicode="true" />
+          <Property Name="IsUsed" Type="Boolean" Nullable="false" />
+          <Property Name="UsedDate" Type="DateTime" Precision="3" />
+          <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Status" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" Nullable="false" />
+        </EntityType>
+        <EntityType Name="MemberCoupon_Log">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Code" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="UseMallId" Type="Int32" />
+          <Property Name="Account" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Remark" Type="String" MaxLength="128" FixedLength="false" Unicode="true" />
+          <Property Name="IsUsed" Type="Boolean" Nullable="false" />
+          <Property Name="UsedDate" Type="DateTime" Precision="3" />
+          <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Status" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+        </EntityType>
+        <EntityType Name="MemberDevice">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Account" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="DeviceToken" Type="String" MaxLength="500" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="PushNotify" Type="Boolean" Nullable="false" />
+          <Property Name="LastActivateDate" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="Member" Relationship="Self.FK_MemberDevice_Member" FromRole="MemberDevice" ToRole="Member" />
+        </EntityType>
+        <EntityType Name="MemberNewIdentity">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Account" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Cellphone" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="Status" Type="Boolean" Nullable="false" />
+          <Property Name="Validcode" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="Validtoken" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="MemberPhoneFight">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Account" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Cellphone" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+        </EntityType>
+        <EntityType Name="MemberReceive">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Account" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Receiver" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ZipCode" Type="String" MaxLength="5" FixedLength="false" Unicode="false" />
+          <Property Name="City" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Area" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Road" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Address" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Cellphone" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="Member" Relationship="Self.FK_MemberReceive_Member" FromRole="MemberReceive" ToRole="Member" />
+        </EntityType>
+        <EntityType Name="MemberSocialIdentity">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Account" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="FbId" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="GeId" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Status" Type="Boolean" Nullable="false" />
+        </EntityType>
+        <EntityType Name="MemberTokenList">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Account" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Token" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="StartDateTime" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="EndDateTime" Type="DateTime" Nullable="false" Precision="3" />
+        </EntityType>
+        <EntityType Name="Message">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Title" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Body" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Data" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="TriggerDate" Type="DateTime" Precision="3" />
+          <Property Name="DeviceToken" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="ResponseCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ResponseResult" Type="String" MaxLength="300" FixedLength="false" Unicode="true" />
+          <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="PushDate" Type="DateTime" Precision="3" />
+          <Property Name="ReadDate" Type="DateTime" Precision="3" />
+          <Property Name="Status" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+        </EntityType>
+        <EntityType Name="MessageTask">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Title" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Body" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Data" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="BookingDate" Type="DateTime" Precision="3" />
+          <Property Name="TriggerDate" Type="DateTime" Precision="3" />
+          <Property Name="FinalDate" Type="DateTime" Precision="3" />
+          <Property Name="MallId" Type="Int32" />
+          <Property Name="Status" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="PushTotal" Type="Int32" />
+          <Property Name="PushSuccessTotal" Type="Int32" />
+          <NavigationProperty Name="PushDevice" Relationship="Self.FK_PushDevice_MessageTask" FromRole="MessageTask" ToRole="PushDevice" />
+          <NavigationProperty Name="PushImport" Relationship="Self.FK_PushImport_MessageTask" FromRole="MessageTask" ToRole="PushImport" />
+        </EntityType>
+        <EntityType Name="Parameter">
+          <Key>
+            <PropertyRef Name="ValueKey" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ValueKey" Type="String" MaxLength="36" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Description" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Value" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ValueFlag" Type="Int32" Nullable="false" />
+          <Property Name="ParentKey" Type="String" MaxLength="36" FixedLength="false" Unicode="false" />
+          <Property Name="Sort" Type="Int32" Nullable="false" />
+          <Property Name="Status" Type="Int32" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ParkingOrder">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Account" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="LicensePlate" Type="String" MaxLength="16" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="InvoiceObtainType" Type="Int32" Nullable="false" />
+          <Property Name="MobileCarrier" Type="String" MaxLength="8" FixedLength="true" Unicode="false" />
+          <Property Name="WelfareCode" Type="String" MaxLength="16" FixedLength="false" Unicode="false" />
+          <Property Name="ParkingOrderNo" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="TransactionId" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="EntranceId" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="MallId" Type="Int32" Nullable="false" />
+          <Property Name="InvoiceNo" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="InvoiceRandomNum" Type="String" MaxLength="4" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="CompanyTaxCode" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ActualAmount" Type="Int32" Nullable="false" />
+          <Property Name="BillingStartTime" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="BillingEndTime" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="PayType" Type="Int32" Nullable="false" />
+          <Property Name="IP" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="EditDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Status" Type="Int32" Nullable="false" />
+          <Property Name="ParkingPositionData" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Member" Relationship="Self.FK_ParkingOrder_Member" FromRole="ParkingOrder" ToRole="Member" />
+        </EntityType>
+        <EntityType Name="ParkingOrder_Log">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Account" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="LicensePlate" Type="String" MaxLength="16" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="InvoiceObtainType" Type="Int32" Nullable="false" />
+          <Property Name="MobileCarrier" Type="String" MaxLength="8" FixedLength="true" Unicode="false" />
+          <Property Name="WelfareCode" Type="String" MaxLength="16" FixedLength="false" Unicode="false" />
+          <Property Name="ParkingOrderNo" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="TransactionId" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="EntranceId" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="MallId" Type="Int32" Nullable="false" />
+          <Property Name="InvoiceNo" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="InvoiceRandomNum" Type="String" MaxLength="4" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="CompanyTaxCode" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ActualAmount" Type="Int32" Nullable="false" />
+          <Property Name="BillingStartTime" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="BillingEndTime" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="PayType" Type="Int32" Nullable="false" />
+          <Property Name="IP" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Status" Type="Int32" Nullable="false" />
+          <Property Name="Description" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ParkingPositionData" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PushCommand">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Command" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="CommanderId" Type="Int32" Nullable="false" />
+          <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="ExecuteDate" Type="DateTime" Precision="3" />
+          <Property Name="Status" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="PushDevice">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="MessageTaskId" Type="Int32" Nullable="false" />
+          <Property Name="DeviceToken" Type="String" MaxLength="500" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ResponseCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ResponseResult" Type="String" MaxLength="300" FixedLength="false" Unicode="true" />
+          <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="PushDate" Type="DateTime" Precision="3" />
+          <Property Name="ReadDate" Type="DateTime" Precision="3" />
+          <Property Name="Status" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="MessageTask" Relationship="Self.FK_PushDevice_MessageTask" FromRole="PushDevice" ToRole="MessageTask" />
+        </EntityType>
+        <EntityType Name="PushImport">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="MessageTaskId" Type="Int32" Nullable="false" />
+          <Property Name="FileLoaction" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="FileName" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Extension" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="OriginalFileName" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="OriginalExtension" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="ImportDate" Type="DateTime" Precision="3" />
+          <Property Name="EntityStatus" Type="Byte" Nullable="false" />
+          <NavigationProperty Name="MessageTask" Relationship="Self.FK_PushImport_MessageTask" FromRole="PushImport" ToRole="MessageTask" />
+        </EntityType>
+        <EntityType Name="SalesOrder">
+          <Key>
+            <PropertyRef Name="SalesOrderNo" />
+          </Key>
+          <Property Name="SalesOrderNo" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Account" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="PaymentType" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="PostageType" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="Price" Type="Decimal" Precision="15" Scale="4" Nullable="false" />
+          <Property Name="CreatePrice" Type="Decimal" Precision="15" Scale="4" Nullable="false" />
+          <Property Name="Amount" Type="Int32" Nullable="false" />
+          <Property Name="HappyGoCardNo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="UseCouponPrice" Type="Decimal" Precision="15" Scale="4" />
+          <Property Name="UseCouponCode" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="GetCouponCode" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="UseCashPoint" Type="Decimal" Precision="15" Scale="4" />
+          <Property Name="GetCashPoint" Type="Decimal" Precision="15" Scale="4" />
+          <Property Name="UseDiscountPrice" Type="Decimal" Precision="15" Scale="4" />
+          <Property Name="UseHappyGoPoint" Type="Decimal" Precision="15" Scale="4" />
+          <Property Name="GetHappyGoPoint" Type="Decimal" Precision="15" Scale="4" />
+          <Property Name="Postage" Type="Decimal" Precision="15" Scale="4" />
+          <Property Name="ReceiverName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ReceiverPrefixTelephoneAM" Type="String" MaxLength="5" FixedLength="false" Unicode="false" />
+          <Property Name="ReceiverTelephoneAM" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="ReceiverExtAM" Type="String" MaxLength="8" FixedLength="false" Unicode="false" />
+          <Property Name="ReceiverPrefixTelephonePM" Type="String" MaxLength="5" FixedLength="false" Unicode="false" />
+          <Property Name="ReceiverTelephonePM" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="ReceiverExtPM" Type="String" MaxLength="8" FixedLength="false" Unicode="false" />
+          <Property Name="ReceiverCellPhone" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="ReceiverEmail" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="ReceiverZipCode" Type="String" MaxLength="5" FixedLength="false" Unicode="false" />
+          <Property Name="ReceiverCity" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ReceiverArea" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ReceiverRoad" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ReceiverAddress" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ReceiverNote" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="ShipmentNo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ShipmentStatus" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="ShipmentDate" Type="DateTime" Precision="3" />
+          <Property Name="IsDonate" Type="Boolean" />
+          <Property Name="NPOBAN" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="CarrierId" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="ReceiptNo" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="ReceiptComapnyNo" Type="String" MaxLength="8" FixedLength="false" Unicode="false" />
+          <Property Name="ReceiptCompanyTitle" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ReceiptName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="ReceiptType" Type="String" MaxLength="30" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="ReceiptZipCode" Type="String" MaxLength="5" FixedLength="false" Unicode="false" />
+          <Property Name="ReceiptCity" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ReceiptArea" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ReceiptRoad" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ReceiptAddress" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="ReceiptStatus" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="PayerName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="PayerPrefixTelephoneAM" Type="String" MaxLength="5" FixedLength="false" Unicode="false" />
+          <Property Name="PayerTelephoneAM" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="PayerExtAM" Type="String" MaxLength="8" FixedLength="false" Unicode="false" />
+          <Property Name="PayerPrefixTelephonePM" Type="String" MaxLength="5" FixedLength="false" Unicode="false" />
+          <Property Name="PayerTelephonePM" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="PayerExtPM" Type="String" MaxLength="8" FixedLength="false" Unicode="false" />
+          <Property Name="PayerCellPhone" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="PayerCity" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="PayerArea" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="PayerZipCode" Type="String" MaxLength="5" FixedLength="false" Unicode="false" />
+          <Property Name="PayerRoad" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="PayerAddress" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="PayAccount" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="PayStatus" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="PayPrice" Type="Decimal" Precision="15" Scale="4" />
+          <Property Name="PayTime" Type="DateTime" Precision="3" />
+          <Property Name="PayAuthCode" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="PayResault" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="Status" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Member" Relationship="Self.FK_Order_Member" FromRole="SalesOrder" ToRole="Member" />
+          <NavigationProperty Name="SalesOrder_Log" Relationship="Self.FK_Order_log_Order" FromRole="SalesOrder" ToRole="SalesOrder_Log" />
+        </EntityType>
+        <EntityType Name="SalesOrder_Log">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="SalesOrderNo" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Account" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="CreateDate" Type="DateTime" Precision="3" />
+          <Property Name="PaymentType" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="PostageType" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="Price" Type="Decimal" Precision="15" Scale="4" />
+          <Property Name="CreatePrice" Type="Decimal" Precision="15" Scale="4" />
+          <Property Name="Amount" Type="Int32" />
+          <Property Name="HappyGoCardNo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="UseCouponPrice" Type="Decimal" Precision="15" Scale="4" />
+          <Property Name="UseCouponCode" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="GetCouponCode" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="UseCashPoint" Type="Decimal" Precision="15" Scale="4" />
+          <Property Name="GetCashPoint" Type="Decimal" Precision="15" Scale="4" />
+          <Property Name="UseDiscountPrice" Type="Decimal" Precision="15" Scale="4" />
+          <Property Name="UseHappyGoPoint" Type="Decimal" Precision="15" Scale="4" />
+          <Property Name="GetHappyGoPoint" Type="Decimal" Precision="15" Scale="4" />
+          <Property Name="Postage" Type="Decimal" Precision="15" Scale="4" />
+          <Property Name="ReceiverName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="ReceiverAreaAM" Type="String" MaxLength="5" FixedLength="false" Unicode="false" />
+          <Property Name="ReceiverTelePhoneAM" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="ReceiverExtAM" Type="String" MaxLength="8" FixedLength="false" Unicode="false" />
+          <Property Name="ReceiverAreaPM" Type="String" MaxLength="5" FixedLength="false" Unicode="false" />
+          <Property Name="ReceiverTelePhonePM" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="ReceiverExtPM" Type="String" MaxLength="8" FixedLength="false" Unicode="false" />
+          <Property Name="ReceiverCellPhone" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="ReceiverEmail" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="ReceiverZipCode" Type="String" MaxLength="5" FixedLength="false" Unicode="false" />
+          <Property Name="ReceiverCity" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ReceiverArea" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ReceiverRoad" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ReceiverAddress" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ReceiverNote" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="ShipmentNo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ShipmentStatus" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="ShipmentDate" Type="DateTime" Precision="3" />
+          <Property Name="IsDonate" Type="Boolean" />
+          <Property Name="NPOBAN" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="CarrierId" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="ReceiptNo" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="ReceiptComapnyNo" Type="String" MaxLength="8" FixedLength="false" Unicode="false" />
+          <Property Name="ReceiptNme" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="ReceiptType" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="ReceiptZipCode" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ReceiptCity" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ReceiptArea" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ReceiptRoad" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ReceiptAddress" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="ReceiptStatus" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="PayerName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="PayerAreaAM" Type="String" MaxLength="5" FixedLength="false" Unicode="false" />
+          <Property Name="PayerTelephoneAM" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="PayerExtAM" Type="String" MaxLength="8" FixedLength="false" Unicode="false" />
+          <Property Name="PayerAreaPM" Type="String" MaxLength="5" FixedLength="false" Unicode="false" />
+          <Property Name="PayerTelephonePM" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="PayerExtPM" Type="String" MaxLength="8" FixedLength="false" Unicode="false" />
+          <Property Name="PayerCellPhone" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="PayerCity" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="PayerArea" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="PayerZipCode" Type="String" MaxLength="5" FixedLength="false" Unicode="false" />
+          <Property Name="PayerRoad" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="PayerAddress" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="PayAccount" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="PayStatus" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="PayPrice" Type="Decimal" Precision="15" Scale="4" />
+          <Property Name="PayTime" Type="DateTime" Precision="3" />
+          <Property Name="PayAuthCode" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="PayResault" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="Status" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="Description" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="LogCreateDate" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="SalesOrder" Relationship="Self.FK_Order_log_Order" FromRole="SalesOrder_Log" ToRole="SalesOrder" />
+        </EntityType>
+        <EntityType Name="SmsSubmit_log">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="SysId" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="SrcAddress" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="DestAddress" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="SmsBody" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ExpiryMinutes" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="LongSmsFlag" Type="String" MaxLength="5" FixedLength="false" Unicode="false" />
+          <Property Name="FlashFlag" Type="String" MaxLength="5" FixedLength="false" Unicode="false" />
+          <Property Name="DrFlag" Type="String" MaxLength="5" FixedLength="false" Unicode="false" />
+          <Property Name="FirstFailFlag" Type="String" MaxLength="5" FixedLength="false" Unicode="false" />
+          <Property Name="ResultCode" Type="String" MaxLength="5" FixedLength="true" Unicode="false" />
+          <Property Name="ResultText" Type="String" MaxLength="256" FixedLength="false" Unicode="true" />
+          <Property Name="MessageId" Type="String" MaxLength="25" FixedLength="false" Unicode="false" />
+          <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="IP" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="Temp_Member">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="MemberId" Type="Int64" />
+          <Property Name="Name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Gender" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="Birthday" Type="DateTime" Precision="3" />
+          <Property Name="ROCId" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="RealVerifyDate" Type="DateTime" Precision="3" />
+          <Property Name="EditDate" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityType Name="WhiteList">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Domain" Type="String" MaxLength="500" FixedLength="false" Unicode="false" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_Apply_Member">
+          <End Role="Member" Type="Self.Member" Multiplicity="1" />
+          <End Role="Apply" Type="Self.Apply" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="Account" />
+            </Principal>
+            <Dependent Role="Apply">
+              <PropertyRef Name="Account" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_District_City">
+          <End Role="City" Type="Self.City" Multiplicity="1" />
+          <End Role="Area" Type="Self.Area" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="City">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Area">
+              <PropertyRef Name="CityId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CashCoupon_Member">
+          <End Role="Member" Type="Self.Member" Multiplicity="0..1" />
+          <End Role="CashPoint" Type="Self.CashPoint" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="Account" />
+            </Principal>
+            <Dependent Role="CashPoint">
+              <PropertyRef Name="Account" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Member_Log_Member">
+          <End Role="Member" Type="Self.Member" Multiplicity="0..1" />
+          <End Role="Member_Log" Type="Self.Member_Log" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="Account" />
+            </Principal>
+            <Dependent Role="Member_Log">
+              <PropertyRef Name="Account" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_MemberCar_Member">
+          <End Role="Member" Type="Self.Member" Multiplicity="1" />
+          <End Role="MemberCar" Type="Self.MemberCar" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="Account" />
+            </Principal>
+            <Dependent Role="MemberCar">
+              <PropertyRef Name="Account" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_MemberDevice_Member">
+          <End Role="Member" Type="Self.Member" Multiplicity="1" />
+          <End Role="MemberDevice" Type="Self.MemberDevice" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="Account" />
+            </Principal>
+            <Dependent Role="MemberDevice">
+              <PropertyRef Name="Account" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_MemberReceive_Member">
+          <End Role="Member" Type="Self.Member" Multiplicity="1" />
+          <End Role="MemberReceive" Type="Self.MemberReceive" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="Account" />
+            </Principal>
+            <Dependent Role="MemberReceive">
+              <PropertyRef Name="Account" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Order_Member">
+          <End Role="Member" Type="Self.Member" Multiplicity="1" />
+          <End Role="SalesOrder" Type="Self.SalesOrder" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="Account" />
+            </Principal>
+            <Dependent Role="SalesOrder">
+              <PropertyRef Name="Account" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ParkingOrder_Member">
+          <End Role="Member" Type="Self.Member" Multiplicity="1" />
+          <End Role="ParkingOrder" Type="Self.ParkingOrder" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="Account" />
+            </Principal>
+            <Dependent Role="ParkingOrder">
+              <PropertyRef Name="Account" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PushDevice_MessageTask">
+          <End Role="MessageTask" Type="Self.MessageTask" Multiplicity="1" />
+          <End Role="PushDevice" Type="Self.PushDevice" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MessageTask">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="PushDevice">
+              <PropertyRef Name="MessageTaskId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PushImport_MessageTask">
+          <End Role="MessageTask" Type="Self.MessageTask" Multiplicity="1" />
+          <End Role="PushImport" Type="Self.PushImport" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MessageTask">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="PushImport">
+              <PropertyRef Name="MessageTaskId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Order_log_Order">
+          <End Role="SalesOrder" Type="Self.SalesOrder" Multiplicity="1" />
+          <End Role="SalesOrder_Log" Type="Self.SalesOrder_Log" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SalesOrder">
+              <PropertyRef Name="SalesOrderNo" />
+            </Principal>
+            <Dependent Role="SalesOrder_Log">
+              <PropertyRef Name="SalesOrderNo" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="FEDSMBREntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="ActionToken" EntityType="Self.ActionToken" />
+          <EntitySet Name="Application" EntityType="Self.Application" />
+          <EntitySet Name="ApplicationTokenList" EntityType="Self.ApplicationTokenList" />
+          <EntitySet Name="Apply" EntityType="Self.Apply" />
+          <EntitySet Name="AppVersion" EntityType="Self.AppVersion" />
+          <EntitySet Name="Area" EntityType="Self.Area" />
+          <EntitySet Name="CashPoint" EntityType="Self.CashPoint" />
+          <EntitySet Name="CashPoint_Log" EntityType="Self.CashPoint_Log" />
+          <EntitySet Name="CheckMember_Log" EntityType="Self.CheckMember_Log" />
+          <EntitySet Name="City" EntityType="Self.City" />
+          <EntitySet Name="Coupon" EntityType="Self.Coupon" />
+          <EntitySet Name="ErrorLog" EntityType="Self.ErrorLog" />
+          <EntitySet Name="HappyGoCard" EntityType="Self.HappyGoCard" />
+          <EntitySet Name="HappyGoCard_Log" EntityType="Self.HappyGoCard_Log" />
+          <EntitySet Name="Member" EntityType="Self.Member" />
+          <EntitySet Name="Member_Log" EntityType="Self.Member_Log" />
+          <EntitySet Name="MemberCar" EntityType="Self.MemberCar" />
+          <EntitySet Name="MemberCoupon" EntityType="Self.MemberCoupon" />
+          <EntitySet Name="MemberCoupon_Log" EntityType="Self.MemberCoupon_Log" />
+          <EntitySet Name="MemberDevice" EntityType="Self.MemberDevice" />
+          <EntitySet Name="MemberNewIdentity" EntityType="Self.MemberNewIdentity" />
+          <EntitySet Name="MemberPhoneFight" EntityType="Self.MemberPhoneFight" />
+          <EntitySet Name="MemberReceive" EntityType="Self.MemberReceive" />
+          <EntitySet Name="MemberSocialIdentity" EntityType="Self.MemberSocialIdentity" />
+          <EntitySet Name="MemberTokenList" EntityType="Self.MemberTokenList" />
+          <EntitySet Name="Message" EntityType="Self.Message" />
+          <EntitySet Name="MessageTask" EntityType="Self.MessageTask" />
+          <EntitySet Name="Parameter" EntityType="Self.Parameter" />
+          <EntitySet Name="ParkingOrder" EntityType="Self.ParkingOrder" />
+          <EntitySet Name="ParkingOrder_Log" EntityType="Self.ParkingOrder_Log" />
+          <EntitySet Name="PushCommand" EntityType="Self.PushCommand" />
+          <EntitySet Name="PushDevice" EntityType="Self.PushDevice" />
+          <EntitySet Name="PushImport" EntityType="Self.PushImport" />
+          <EntitySet Name="SalesOrder" EntityType="Self.SalesOrder" />
+          <EntitySet Name="SalesOrder_Log" EntityType="Self.SalesOrder_Log" />
+          <EntitySet Name="SmsSubmit_log" EntityType="Self.SmsSubmit_log" />
+          <EntitySet Name="Temp_Member" EntityType="Self.Temp_Member" />
+          <EntitySet Name="WhiteList" EntityType="Self.WhiteList" />
+          <AssociationSet Name="FK_Apply_Member" Association="Self.FK_Apply_Member">
+            <End Role="Member" EntitySet="Member" />
+            <End Role="Apply" EntitySet="Apply" />
+          </AssociationSet>
+          <AssociationSet Name="FK_District_City" Association="Self.FK_District_City">
+            <End Role="City" EntitySet="City" />
+            <End Role="Area" EntitySet="Area" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CashCoupon_Member" Association="Self.FK_CashCoupon_Member">
+            <End Role="Member" EntitySet="Member" />
+            <End Role="CashPoint" EntitySet="CashPoint" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Member_Log_Member" Association="Self.FK_Member_Log_Member">
+            <End Role="Member" EntitySet="Member" />
+            <End Role="Member_Log" EntitySet="Member_Log" />
+          </AssociationSet>
+          <AssociationSet Name="FK_MemberCar_Member" Association="Self.FK_MemberCar_Member">
+            <End Role="Member" EntitySet="Member" />
+            <End Role="MemberCar" EntitySet="MemberCar" />
+          </AssociationSet>
+          <AssociationSet Name="FK_MemberDevice_Member" Association="Self.FK_MemberDevice_Member">
+            <End Role="Member" EntitySet="Member" />
+            <End Role="MemberDevice" EntitySet="MemberDevice" />
+          </AssociationSet>
+          <AssociationSet Name="FK_MemberReceive_Member" Association="Self.FK_MemberReceive_Member">
+            <End Role="Member" EntitySet="Member" />
+            <End Role="MemberReceive" EntitySet="MemberReceive" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Order_Member" Association="Self.FK_Order_Member">
+            <End Role="Member" EntitySet="Member" />
+            <End Role="SalesOrder" EntitySet="SalesOrder" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ParkingOrder_Member" Association="Self.FK_ParkingOrder_Member">
+            <End Role="Member" EntitySet="Member" />
+            <End Role="ParkingOrder" EntitySet="ParkingOrder" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PushDevice_MessageTask" Association="Self.FK_PushDevice_MessageTask">
+            <End Role="MessageTask" EntitySet="MessageTask" />
+            <End Role="PushDevice" EntitySet="PushDevice" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PushImport_MessageTask" Association="Self.FK_PushImport_MessageTask">
+            <End Role="MessageTask" EntitySet="MessageTask" />
+            <End Role="PushImport" EntitySet="PushImport" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Order_log_Order" Association="Self.FK_Order_log_Order">
+            <End Role="SalesOrder" EntitySet="SalesOrder" />
+            <End Role="SalesOrder_Log" EntitySet="SalesOrder_Log" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="FEDSMBRModelStoreContainer" CdmEntityContainer="FEDSMBREntities">
+          <EntitySetMapping Name="ActionToken">
+            <EntityTypeMapping TypeName="FEDSMBRModel.ActionToken">
+              <MappingFragment StoreEntitySet="ActionToken">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Account" ColumnName="Account" />
+                <ScalarProperty Name="Token" ColumnName="Token" />
+                <ScalarProperty Name="Expire" ColumnName="Expire" />
+                <ScalarProperty Name="Used" ColumnName="Used" />
+                <ScalarProperty Name="Type" ColumnName="Type" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Application">
+            <EntityTypeMapping TypeName="FEDSMBRModel.Application">
+              <MappingFragment StoreEntitySet="Application">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="ApId" ColumnName="ApId" />
+                <ScalarProperty Name="Password" ColumnName="Password" />
+                <ScalarProperty Name="ApName" ColumnName="ApName" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="Token" ColumnName="Token" />
+                <ScalarProperty Name="Expire" ColumnName="Expire" />
+                <ScalarProperty Name="JoinCallbackUrl" ColumnName="JoinCallbackUrl" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ApplicationTokenList">
+            <EntityTypeMapping TypeName="FEDSMBRModel.ApplicationTokenList">
+              <MappingFragment StoreEntitySet="ApplicationTokenList">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="ApId" ColumnName="ApId" />
+                <ScalarProperty Name="Token" ColumnName="Token" />
+                <ScalarProperty Name="StartDateTime" ColumnName="StartDateTime" />
+                <ScalarProperty Name="EndDateTime" ColumnName="EndDateTime" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Apply">
+            <EntityTypeMapping TypeName="FEDSMBRModel.Apply">
+              <MappingFragment StoreEntitySet="Apply">
+                <ScalarProperty Name="Account" ColumnName="Account" />
+                <ScalarProperty Name="EventNo" ColumnName="EventNo" />
+                <ScalarProperty Name="ApId" ColumnName="ApId" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Phone" ColumnName="Phone" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="IP" ColumnName="IP" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AppVersion">
+            <EntityTypeMapping TypeName="FEDSMBRModel.AppVersion">
+              <MappingFragment StoreEntitySet="AppVersion">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="OS" ColumnName="OS" />
+                <ScalarProperty Name="Version" ColumnName="Version" />
+                <ScalarProperty Name="Expire" ColumnName="Expire" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Area">
+            <EntityTypeMapping TypeName="FEDSMBRModel.Area">
+              <MappingFragment StoreEntitySet="Area">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="CityId" ColumnName="CityId" />
+                <ScalarProperty Name="ZipCode" ColumnName="ZipCode" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CashPoint">
+            <EntityTypeMapping TypeName="FEDSMBRModel.CashPoint">
+              <MappingFragment StoreEntitySet="CashPoint">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="BillOrderNo" ColumnName="BillOrderNo" />
+                <ScalarProperty Name="SalesOrderNo" ColumnName="SalesOrderNo" />
+                <ScalarProperty Name="Account" ColumnName="Account" />
+                <ScalarProperty Name="OriginalCashPoint" ColumnName="OriginalCashPoint" />
+                <ScalarProperty Name="RemainCashPoint" ColumnName="RemainCashPoint" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Type" ColumnName="Type" />
+                <ScalarProperty Name="EventNo" ColumnName="EventNo" />
+                <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+                <ScalarProperty Name="StartDate" ColumnName="StartDate" />
+                <ScalarProperty Name="EndDate" ColumnName="EndDate" />
+                <ScalarProperty Name="Remark" ColumnName="Remark" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CashPoint_Log">
+            <EntityTypeMapping TypeName="FEDSMBRModel.CashPoint_Log">
+              <MappingFragment StoreEntitySet="CashPoint_Log">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="BillOrderNo" ColumnName="BillOrderNo" />
+                <ScalarProperty Name="SalesOrderNo" ColumnName="SalesOrderNo" />
+                <ScalarProperty Name="EventNo" ColumnName="EventNo" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Type" ColumnName="Type" />
+                <ScalarProperty Name="Account" ColumnName="Account" />
+                <ScalarProperty Name="UseCashPoint" ColumnName="UseCashPoint" />
+                <ScalarProperty Name="CreateOn" ColumnName="CreateOn" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CheckMember_Log">
+            <EntityTypeMapping TypeName="FEDSMBRModel.CheckMember_Log">
+              <MappingFragment StoreEntitySet="CheckMember_Log">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Type" ColumnName="Type" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="RocId" ColumnName="RocId" />
+                <ScalarProperty Name="Cellphone" ColumnName="Cellphone" />
+                <ScalarProperty Name="Token" ColumnName="Token" />
+                <ScalarProperty Name="Result" ColumnName="Result" />
+                <ScalarProperty Name="Message" ColumnName="Message" />
+                <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="City">
+            <EntityTypeMapping TypeName="FEDSMBRModel.City">
+              <MappingFragment StoreEntitySet="City">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Coupon">
+            <EntityTypeMapping TypeName="FEDSMBRModel.Coupon">
+              <MappingFragment StoreEntitySet="Coupon">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="MallId" ColumnName="MallId" />
+                <ScalarProperty Name="Title" ColumnName="Title" />
+                <ScalarProperty Name="UseStartDate" ColumnName="UseStartDate" />
+                <ScalarProperty Name="UseEndDate" ColumnName="UseEndDate" />
+                <ScalarProperty Name="Price" ColumnName="Price" />
+                <ScalarProperty Name="Kind" ColumnName="Kind" />
+                <ScalarProperty Name="EventNo" ColumnName="EventNo" />
+                <ScalarProperty Name="LimitPrice" ColumnName="LimitPrice" />
+                <ScalarProperty Name="UseLimit" ColumnName="UseLimit" />
+                <ScalarProperty Name="PrintInformation" ColumnName="PrintInformation" />
+                <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="Remark" ColumnName="Remark" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ErrorLog">
+            <EntityTypeMapping TypeName="FEDSMBRModel.ErrorLog">
+              <MappingFragment StoreEntitySet="ErrorLog">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Url" ColumnName="Url" />
+                <ScalarProperty Name="ErrorMessage" ColumnName="ErrorMessage" />
+                <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="HappyGoCard">
+            <EntityTypeMapping TypeName="FEDSMBRModel.HappyGoCard">
+              <MappingFragment StoreEntitySet="HappyGoCard">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="LoyaltyId" ColumnName="LoyaltyId" />
+                <ScalarProperty Name="HgpId" ColumnName="HgpId" />
+                <ScalarProperty Name="Account" ColumnName="Account" />
+                <ScalarProperty Name="ROCId" ColumnName="ROCId" />
+                <ScalarProperty Name="Password" ColumnName="Password" />
+                <ScalarProperty Name="IP" ColumnName="IP" />
+                <ScalarProperty Name="Muid" ColumnName="Muid" />
+                <ScalarProperty Name="PhoneValidCode" ColumnName="PhoneValidCode" />
+                <ScalarProperty Name="PhoneValidExpire" ColumnName="PhoneValidExpire" />
+                <ScalarProperty Name="PhoneValidDate" ColumnName="PhoneValidDate" />
+                <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+                <ScalarProperty Name="EditDate" ColumnName="EditDate" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="PublicKey" ColumnName="PublicKey" />
+                <ScalarProperty Name="FailedCount" ColumnName="FailedCount" />
+                <ScalarProperty Name="IsLockout" ColumnName="IsLockout" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="HappyGoCard_Log">
+            <EntityTypeMapping TypeName="FEDSMBRModel.HappyGoCard_Log">
+              <MappingFragment StoreEntitySet="HappyGoCard_Log">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="LoyaltyId" ColumnName="LoyaltyId" />
+                <ScalarProperty Name="HgpId" ColumnName="HgpId" />
+                <ScalarProperty Name="Account" ColumnName="Account" />
+                <ScalarProperty Name="ROCId" ColumnName="ROCId" />
+                <ScalarProperty Name="Password" ColumnName="Password" />
+                <ScalarProperty Name="IP" ColumnName="IP" />
+                <ScalarProperty Name="Muid" ColumnName="Muid" />
+                <ScalarProperty Name="PhoneValidCode" ColumnName="PhoneValidCode" />
+                <ScalarProperty Name="PhoneValidExpire" ColumnName="PhoneValidExpire" />
+                <ScalarProperty Name="PhoneValidDate" ColumnName="PhoneValidDate" />
+                <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="PublicKey" ColumnName="PublicKey" />
+                <ScalarProperty Name="FailedCount" ColumnName="FailedCount" />
+                <ScalarProperty Name="IsLockout" ColumnName="IsLockout" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Member">
+            <EntityTypeMapping TypeName="FEDSMBRModel.Member">
+              <MappingFragment StoreEntitySet="Member">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Account" ColumnName="Account" />
+                <ScalarProperty Name="FbId" ColumnName="FbId" />
+                <ScalarProperty Name="GeId" ColumnName="GeId" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="Password" ColumnName="Password" />
+                <ScalarProperty Name="Gender" ColumnName="Gender" />
+                <ScalarProperty Name="Birthday" ColumnName="Birthday" />
+                <ScalarProperty Name="Cellphone" ColumnName="Cellphone" />
+                <ScalarProperty Name="HappyGoCardNo" ColumnName="HappyGoCardNo" />
+                <ScalarProperty Name="ROCId" ColumnName="ROCId" />
+                <ScalarProperty Name="ZipCode" ColumnName="ZipCode" />
+                <ScalarProperty Name="City" ColumnName="City" />
+                <ScalarProperty Name="Area" ColumnName="Area" />
+                <ScalarProperty Name="Road" ColumnName="Road" />
+                <ScalarProperty Name="Address" ColumnName="Address" />
+                <ScalarProperty Name="NotifySMS" ColumnName="NotifySMS" />
+                <ScalarProperty Name="NotifyDM" ColumnName="NotifyDM" />
+                <ScalarProperty Name="ApId" ColumnName="ApId" />
+                <ScalarProperty Name="EventNo" ColumnName="EventNo" />
+                <ScalarProperty Name="ValidCode" ColumnName="ValidCode" />
+                <ScalarProperty Name="ValidExpire" ColumnName="ValidExpire" />
+                <ScalarProperty Name="ValidDate" ColumnName="ValidDate" />
+                <ScalarProperty Name="IP" ColumnName="IP" />
+                <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+                <ScalarProperty Name="EditDate" ColumnName="EditDate" />
+                <ScalarProperty Name="PhoneValidCode" ColumnName="PhoneValidCode" />
+                <ScalarProperty Name="PhoneValidExpire" ColumnName="PhoneValidExpire" />
+                <ScalarProperty Name="PhoneValidDate" ColumnName="PhoneValidDate" />
+                <ScalarProperty Name="PhoneValidToken" ColumnName="PhoneValidToken" />
+                <ScalarProperty Name="PhoneValidTokenExpire" ColumnName="PhoneValidTokenExpire" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="MobileCarrier" ColumnName="MobileCarrier" />
+                <ScalarProperty Name="IsRealVerify" ColumnName="IsRealVerify" />
+                <ScalarProperty Name="RealVerifyDate" ColumnName="RealVerifyDate" />
+                <ScalarProperty Name="IsEnable" ColumnName="IsEnable" />
+                <ScalarProperty Name="IsAgree" ColumnName="IsAgree" />
+                <ScalarProperty Name="IsAgreeDate" ColumnName="IsAgreeDate" />
+                <ScalarProperty Name="THappyGoCardNo" ColumnName="THappyGoCardNo" />
+                <ScalarProperty Name="HgpId" ColumnName="HgpId" />
+                <ScalarProperty Name="IsVerifyHappyGo" ColumnName="IsVerifyHappyGo" />
+                <ScalarProperty Name="IsAgreeHg" ColumnName="IsAgreeHg" />
+                <ScalarProperty Name="IsAgreeHgDate" ColumnName="IsAgreeHgDate" />
+                <ScalarProperty Name="LineId" ColumnName="LineId" />
+                <ScalarProperty Name="PersonContactId" ColumnName="PersonContactId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Member_Log">
+            <EntityTypeMapping TypeName="FEDSMBRModel.Member_Log">
+              <MappingFragment StoreEntitySet="Member_Log">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="FbId" ColumnName="FbId" />
+                <ScalarProperty Name="GeId" ColumnName="GeId" />
+                <ScalarProperty Name="Account" ColumnName="Account" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="Password" ColumnName="Password" />
+                <ScalarProperty Name="Gender" ColumnName="Gender" />
+                <ScalarProperty Name="Birthday" ColumnName="Birthday" />
+                <ScalarProperty Name="Cellphone" ColumnName="Cellphone" />
+                <ScalarProperty Name="HappyGoCardNo" ColumnName="HappyGoCardNo" />
+                <ScalarProperty Name="ROCId" ColumnName="ROCId" />
+                <ScalarProperty Name="ZipCode" ColumnName="ZipCode" />
+                <ScalarProperty Name="City" ColumnName="City" />
+                <ScalarProperty Name="Area" ColumnName="Area" />
+                <ScalarProperty Name="Road" ColumnName="Road" />
+                <ScalarProperty Name="Address" ColumnName="Address" />
+                <ScalarProperty Name="NotifySMS" ColumnName="NotifySMS" />
+                <ScalarProperty Name="NotifyDM" ColumnName="NotifyDM" />
+                <ScalarProperty Name="ApId" ColumnName="ApId" />
+                <ScalarProperty Name="EventNo" ColumnName="EventNo" />
+                <ScalarProperty Name="ValidCode" ColumnName="ValidCode" />
+                <ScalarProperty Name="ValidExpire" ColumnName="ValidExpire" />
+                <ScalarProperty Name="ValidDate" ColumnName="ValidDate" />
+                <ScalarProperty Name="IP" ColumnName="IP" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+                <ScalarProperty Name="EditDate" ColumnName="EditDate" />
+                <ScalarProperty Name="PhoneValidCode" ColumnName="PhoneValidCode" />
+                <ScalarProperty Name="PhoneValidExpire" ColumnName="PhoneValidExpire" />
+                <ScalarProperty Name="PhoneValidDate" ColumnName="PhoneValidDate" />
+                <ScalarProperty Name="PhoneValidToken" ColumnName="PhoneValidToken" />
+                <ScalarProperty Name="PhoneValidTokenExpire" ColumnName="PhoneValidTokenExpire" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="MobileCarrier" ColumnName="MobileCarrier" />
+                <ScalarProperty Name="IsRealVerify" ColumnName="IsRealVerify" />
+                <ScalarProperty Name="RealVerifyDate" ColumnName="RealVerifyDate" />
+                <ScalarProperty Name="IsEnable" ColumnName="IsEnable" />
+                <ScalarProperty Name="IsAgree" ColumnName="IsAgree" />
+                <ScalarProperty Name="IsAgreeDate" ColumnName="IsAgreeDate" />
+                <ScalarProperty Name="THappyGoCardNo" ColumnName="THappyGoCardNo" />
+                <ScalarProperty Name="HgpId" ColumnName="HgpId" />
+                <ScalarProperty Name="IsVerifyHappyGo" ColumnName="IsVerifyHappyGo" />
+                <ScalarProperty Name="IsAgreeHg" ColumnName="IsAgreeHg" />
+                <ScalarProperty Name="IsAgreeHgDate" ColumnName="IsAgreeHgDate" />
+                <ScalarProperty Name="LineId" ColumnName="LineId" />
+                <ScalarProperty Name="PersonContactId" ColumnName="PersonContactId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MemberCar">
+            <EntityTypeMapping TypeName="FEDSMBRModel.MemberCar">
+              <MappingFragment StoreEntitySet="MemberCar">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Account" ColumnName="Account" />
+                <ScalarProperty Name="LicensePlate" ColumnName="LicensePlate" />
+                <ScalarProperty Name="CarCategory" ColumnName="CarCategory" />
+                <ScalarProperty Name="IP" ColumnName="IP" />
+                <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MemberCoupon">
+            <EntityTypeMapping TypeName="FEDSMBRModel.MemberCoupon">
+              <MappingFragment StoreEntitySet="MemberCoupon">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="UseMallId" ColumnName="UseMallId" />
+                <ScalarProperty Name="Account" ColumnName="Account" />
+                <ScalarProperty Name="Remark" ColumnName="Remark" />
+                <ScalarProperty Name="IsUsed" ColumnName="IsUsed" />
+                <ScalarProperty Name="UsedDate" ColumnName="UsedDate" />
+                <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MemberCoupon_Log">
+            <EntityTypeMapping TypeName="FEDSMBRModel.MemberCoupon_Log">
+              <MappingFragment StoreEntitySet="MemberCoupon_Log">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="UseMallId" ColumnName="UseMallId" />
+                <ScalarProperty Name="Account" ColumnName="Account" />
+                <ScalarProperty Name="Remark" ColumnName="Remark" />
+                <ScalarProperty Name="IsUsed" ColumnName="IsUsed" />
+                <ScalarProperty Name="UsedDate" ColumnName="UsedDate" />
+                <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MemberDevice">
+            <EntityTypeMapping TypeName="FEDSMBRModel.MemberDevice">
+              <MappingFragment StoreEntitySet="MemberDevice">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Account" ColumnName="Account" />
+                <ScalarProperty Name="DeviceToken" ColumnName="DeviceToken" />
+                <ScalarProperty Name="PushNotify" ColumnName="PushNotify" />
+                <ScalarProperty Name="LastActivateDate" ColumnName="LastActivateDate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MemberNewIdentity">
+            <EntityTypeMapping TypeName="FEDSMBRModel.MemberNewIdentity">
+              <MappingFragment StoreEntitySet="MemberNewIdentity">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Account" ColumnName="Account" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="Cellphone" ColumnName="Cellphone" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="Validcode" ColumnName="Validcode" />
+                <ScalarProperty Name="Validtoken" ColumnName="Validtoken" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MemberPhoneFight">
+            <EntityTypeMapping TypeName="FEDSMBRModel.MemberPhoneFight">
+              <MappingFragment StoreEntitySet="MemberPhoneFight">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Account" ColumnName="Account" />
+                <ScalarProperty Name="Cellphone" ColumnName="Cellphone" />
+                <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MemberReceive">
+            <EntityTypeMapping TypeName="FEDSMBRModel.MemberReceive">
+              <MappingFragment StoreEntitySet="MemberReceive">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Account" ColumnName="Account" />
+                <ScalarProperty Name="Receiver" ColumnName="Receiver" />
+                <ScalarProperty Name="ZipCode" ColumnName="ZipCode" />
+                <ScalarProperty Name="City" ColumnName="City" />
+                <ScalarProperty Name="Area" ColumnName="Area" />
+                <ScalarProperty Name="Road" ColumnName="Road" />
+                <ScalarProperty Name="Address" ColumnName="Address" />
+                <ScalarProperty Name="Cellphone" ColumnName="Cellphone" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MemberSocialIdentity">
+            <EntityTypeMapping TypeName="FEDSMBRModel.MemberSocialIdentity">
+              <MappingFragment StoreEntitySet="MemberSocialIdentity">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Account" ColumnName="Account" />
+                <ScalarProperty Name="FbId" ColumnName="FbId" />
+                <ScalarProperty Name="GeId" ColumnName="GeId" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MemberTokenList">
+            <EntityTypeMapping TypeName="FEDSMBRModel.MemberTokenList">
+              <MappingFragment StoreEntitySet="MemberTokenList">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Account" ColumnName="Account" />
+                <ScalarProperty Name="Token" ColumnName="Token" />
+                <ScalarProperty Name="StartDateTime" ColumnName="StartDateTime" />
+                <ScalarProperty Name="EndDateTime" ColumnName="EndDateTime" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Message">
+            <EntityTypeMapping TypeName="FEDSMBRModel.Message">
+              <MappingFragment StoreEntitySet="Message">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Title" ColumnName="Title" />
+                <ScalarProperty Name="Body" ColumnName="Body" />
+                <ScalarProperty Name="Data" ColumnName="Data" />
+                <ScalarProperty Name="TriggerDate" ColumnName="TriggerDate" />
+                <ScalarProperty Name="DeviceToken" ColumnName="DeviceToken" />
+                <ScalarProperty Name="ResponseCode" ColumnName="ResponseCode" />
+                <ScalarProperty Name="ResponseResult" ColumnName="ResponseResult" />
+                <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+                <ScalarProperty Name="PushDate" ColumnName="PushDate" />
+                <ScalarProperty Name="ReadDate" ColumnName="ReadDate" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MessageTask">
+            <EntityTypeMapping TypeName="FEDSMBRModel.MessageTask">
+              <MappingFragment StoreEntitySet="MessageTask">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Title" ColumnName="Title" />
+                <ScalarProperty Name="Body" ColumnName="Body" />
+                <ScalarProperty Name="Data" ColumnName="Data" />
+                <ScalarProperty Name="BookingDate" ColumnName="BookingDate" />
+                <ScalarProperty Name="TriggerDate" ColumnName="TriggerDate" />
+                <ScalarProperty Name="FinalDate" ColumnName="FinalDate" />
+                <ScalarProperty Name="MallId" ColumnName="MallId" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="PushTotal" ColumnName="PushTotal" />
+                <ScalarProperty Name="PushSuccessTotal" ColumnName="PushSuccessTotal" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Parameter">
+            <EntityTypeMapping TypeName="FEDSMBRModel.Parameter">
+              <MappingFragment StoreEntitySet="Parameter">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="ValueKey" ColumnName="ValueKey" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Value" ColumnName="Value" />
+                <ScalarProperty Name="ValueFlag" ColumnName="ValueFlag" />
+                <ScalarProperty Name="ParentKey" ColumnName="ParentKey" />
+                <ScalarProperty Name="Sort" ColumnName="Sort" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ParkingOrder">
+            <EntityTypeMapping TypeName="FEDSMBRModel.ParkingOrder">
+              <MappingFragment StoreEntitySet="ParkingOrder">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Account" ColumnName="Account" />
+                <ScalarProperty Name="LicensePlate" ColumnName="LicensePlate" />
+                <ScalarProperty Name="InvoiceObtainType" ColumnName="InvoiceObtainType" />
+                <ScalarProperty Name="MobileCarrier" ColumnName="MobileCarrier" />
+                <ScalarProperty Name="WelfareCode" ColumnName="WelfareCode" />
+                <ScalarProperty Name="ParkingOrderNo" ColumnName="ParkingOrderNo" />
+                <ScalarProperty Name="TransactionId" ColumnName="TransactionId" />
+                <ScalarProperty Name="EntranceId" ColumnName="EntranceId" />
+                <ScalarProperty Name="MallId" ColumnName="MallId" />
+                <ScalarProperty Name="InvoiceNo" ColumnName="InvoiceNo" />
+                <ScalarProperty Name="InvoiceRandomNum" ColumnName="InvoiceRandomNum" />
+                <ScalarProperty Name="CompanyTaxCode" ColumnName="CompanyTaxCode" />
+                <ScalarProperty Name="ActualAmount" ColumnName="ActualAmount" />
+                <ScalarProperty Name="BillingStartTime" ColumnName="BillingStartTime" />
+                <ScalarProperty Name="BillingEndTime" ColumnName="BillingEndTime" />
+                <ScalarProperty Name="PayType" ColumnName="PayType" />
+                <ScalarProperty Name="IP" ColumnName="IP" />
+                <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+                <ScalarProperty Name="EditDate" ColumnName="EditDate" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="ParkingPositionData" ColumnName="ParkingPositionData" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ParkingOrder_Log">
+            <EntityTypeMapping TypeName="FEDSMBRModel.ParkingOrder_Log">
+              <MappingFragment StoreEntitySet="ParkingOrder_Log">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Account" ColumnName="Account" />
+                <ScalarProperty Name="LicensePlate" ColumnName="LicensePlate" />
+                <ScalarProperty Name="InvoiceObtainType" ColumnName="InvoiceObtainType" />
+                <ScalarProperty Name="MobileCarrier" ColumnName="MobileCarrier" />
+                <ScalarProperty Name="WelfareCode" ColumnName="WelfareCode" />
+                <ScalarProperty Name="ParkingOrderNo" ColumnName="ParkingOrderNo" />
+                <ScalarProperty Name="TransactionId" ColumnName="TransactionId" />
+                <ScalarProperty Name="EntranceId" ColumnName="EntranceId" />
+                <ScalarProperty Name="MallId" ColumnName="MallId" />
+                <ScalarProperty Name="InvoiceNo" ColumnName="InvoiceNo" />
+                <ScalarProperty Name="InvoiceRandomNum" ColumnName="InvoiceRandomNum" />
+                <ScalarProperty Name="CompanyTaxCode" ColumnName="CompanyTaxCode" />
+                <ScalarProperty Name="ActualAmount" ColumnName="ActualAmount" />
+                <ScalarProperty Name="BillingStartTime" ColumnName="BillingStartTime" />
+                <ScalarProperty Name="BillingEndTime" ColumnName="BillingEndTime" />
+                <ScalarProperty Name="PayType" ColumnName="PayType" />
+                <ScalarProperty Name="IP" ColumnName="IP" />
+                <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="ParkingPositionData" ColumnName="ParkingPositionData" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PushCommand">
+            <EntityTypeMapping TypeName="FEDSMBRModel.PushCommand">
+              <MappingFragment StoreEntitySet="PushCommand">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Command" ColumnName="Command" />
+                <ScalarProperty Name="CommanderId" ColumnName="CommanderId" />
+                <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+                <ScalarProperty Name="ExecuteDate" ColumnName="ExecuteDate" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PushDevice">
+            <EntityTypeMapping TypeName="FEDSMBRModel.PushDevice">
+              <MappingFragment StoreEntitySet="PushDevice">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="MessageTaskId" ColumnName="MessageTaskId" />
+                <ScalarProperty Name="DeviceToken" ColumnName="DeviceToken" />
+                <ScalarProperty Name="ResponseCode" ColumnName="ResponseCode" />
+                <ScalarProperty Name="ResponseResult" ColumnName="ResponseResult" />
+                <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+                <ScalarProperty Name="PushDate" ColumnName="PushDate" />
+                <ScalarProperty Name="ReadDate" ColumnName="ReadDate" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PushImport">
+            <EntityTypeMapping TypeName="FEDSMBRModel.PushImport">
+              <MappingFragment StoreEntitySet="PushImport">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="MessageTaskId" ColumnName="MessageTaskId" />
+                <ScalarProperty Name="FileLoaction" ColumnName="FileLoaction" />
+                <ScalarProperty Name="FileName" ColumnName="FileName" />
+                <ScalarProperty Name="Extension" ColumnName="Extension" />
+                <ScalarProperty Name="OriginalFileName" ColumnName="OriginalFileName" />
+                <ScalarProperty Name="OriginalExtension" ColumnName="OriginalExtension" />
+                <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+                <ScalarProperty Name="ImportDate" ColumnName="ImportDate" />
+                <ScalarProperty Name="EntityStatus" ColumnName="EntityStatus" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SalesOrder">
+            <EntityTypeMapping TypeName="FEDSMBRModel.SalesOrder">
+              <MappingFragment StoreEntitySet="SalesOrder">
+                <ScalarProperty Name="SalesOrderNo" ColumnName="SalesOrderNo" />
+                <ScalarProperty Name="Account" ColumnName="Account" />
+                <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+                <ScalarProperty Name="PaymentType" ColumnName="PaymentType" />
+                <ScalarProperty Name="PostageType" ColumnName="PostageType" />
+                <ScalarProperty Name="Price" ColumnName="Price" />
+                <ScalarProperty Name="CreatePrice" ColumnName="CreatePrice" />
+                <ScalarProperty Name="Amount" ColumnName="Amount" />
+                <ScalarProperty Name="HappyGoCardNo" ColumnName="HappyGoCardNo" />
+                <ScalarProperty Name="UseCouponPrice" ColumnName="UseCouponPrice" />
+                <ScalarProperty Name="UseCouponCode" ColumnName="UseCouponCode" />
+                <ScalarProperty Name="GetCouponCode" ColumnName="GetCouponCode" />
+                <ScalarProperty Name="UseCashPoint" ColumnName="UseCashPoint" />
+                <ScalarProperty Name="GetCashPoint" ColumnName="GetCashPoint" />
+                <ScalarProperty Name="UseDiscountPrice" ColumnName="UseDiscountPrice" />
+                <ScalarProperty Name="UseHappyGoPoint" ColumnName="UseHappyGoPoint" />
+                <ScalarProperty Name="GetHappyGoPoint" ColumnName="GetHappyGoPoint" />
+                <ScalarProperty Name="Postage" ColumnName="Postage" />
+                <ScalarProperty Name="ReceiverName" ColumnName="ReceiverName" />
+                <ScalarProperty Name="ReceiverPrefixTelephoneAM" ColumnName="ReceiverPrefixTelephoneAM" />
+                <ScalarProperty Name="ReceiverTelephoneAM" ColumnName="ReceiverTelephoneAM" />
+                <ScalarProperty Name="ReceiverExtAM" ColumnName="ReceiverExtAM" />
+                <ScalarProperty Name="ReceiverPrefixTelephonePM" ColumnName="ReceiverPrefixTelephonePM" />
+                <ScalarProperty Name="ReceiverTelephonePM" ColumnName="ReceiverTelephonePM" />
+                <ScalarProperty Name="ReceiverExtPM" ColumnName="ReceiverExtPM" />
+                <ScalarProperty Name="ReceiverCellPhone" ColumnName="ReceiverCellPhone" />
+                <ScalarProperty Name="ReceiverEmail" ColumnName="ReceiverEmail" />
+                <ScalarProperty Name="ReceiverZipCode" ColumnName="ReceiverZipCode" />
+                <ScalarProperty Name="ReceiverCity" ColumnName="ReceiverCity" />
+                <ScalarProperty Name="ReceiverArea" ColumnName="ReceiverArea" />
+                <ScalarProperty Name="ReceiverRoad" ColumnName="ReceiverRoad" />
+                <ScalarProperty Name="ReceiverAddress" ColumnName="ReceiverAddress" />
+                <ScalarProperty Name="ReceiverNote" ColumnName="ReceiverNote" />
+                <ScalarProperty Name="ShipmentNo" ColumnName="ShipmentNo" />
+                <ScalarProperty Name="ShipmentStatus" ColumnName="ShipmentStatus" />
+                <ScalarProperty Name="ShipmentDate" ColumnName="ShipmentDate" />
+                <ScalarProperty Name="IsDonate" ColumnName="IsDonate" />
+                <ScalarProperty Name="NPOBAN" ColumnName="NPOBAN" />
+                <ScalarProperty Name="CarrierId" ColumnName="CarrierId" />
+                <ScalarProperty Name="ReceiptNo" ColumnName="ReceiptNo" />
+                <ScalarProperty Name="ReceiptComapnyNo" ColumnName="ReceiptComapnyNo" />
+                <ScalarProperty Name="ReceiptCompanyTitle" ColumnName="ReceiptCompanyTitle" />
+                <ScalarProperty Name="ReceiptName" ColumnName="ReceiptName" />
+                <ScalarProperty Name="ReceiptType" ColumnName="ReceiptType" />
+                <ScalarProperty Name="ReceiptZipCode" ColumnName="ReceiptZipCode" />
+                <ScalarProperty Name="ReceiptCity" ColumnName="ReceiptCity" />
+                <ScalarProperty Name="ReceiptArea" ColumnName="ReceiptArea" />
+                <ScalarProperty Name="ReceiptRoad" ColumnName="ReceiptRoad" />
+                <ScalarProperty Name="ReceiptAddress" ColumnName="ReceiptAddress" />
+                <ScalarProperty Name="ReceiptStatus" ColumnName="ReceiptStatus" />
+                <ScalarProperty Name="PayerName" ColumnName="PayerName" />
+                <ScalarProperty Name="PayerPrefixTelephoneAM" ColumnName="PayerPrefixTelephoneAM" />
+                <ScalarProperty Name="PayerTelephoneAM" ColumnName="PayerTelephoneAM" />
+                <ScalarProperty Name="PayerExtAM" ColumnName="PayerExtAM" />
+                <ScalarProperty Name="PayerPrefixTelephonePM" ColumnName="PayerPrefixTelephonePM" />
+                <ScalarProperty Name="PayerTelephonePM" ColumnName="PayerTelephonePM" />
+                <ScalarProperty Name="PayerExtPM" ColumnName="PayerExtPM" />
+                <ScalarProperty Name="PayerCellPhone" ColumnName="PayerCellPhone" />
+                <ScalarProperty Name="PayerCity" ColumnName="PayerCity" />
+                <ScalarProperty Name="PayerArea" ColumnName="PayerArea" />
+                <ScalarProperty Name="PayerZipCode" ColumnName="PayerZipCode" />
+                <ScalarProperty Name="PayerRoad" ColumnName="PayerRoad" />
+                <ScalarProperty Name="PayerAddress" ColumnName="PayerAddress" />
+                <ScalarProperty Name="PayAccount" ColumnName="PayAccount" />
+                <ScalarProperty Name="PayStatus" ColumnName="PayStatus" />
+                <ScalarProperty Name="PayPrice" ColumnName="PayPrice" />
+                <ScalarProperty Name="PayTime" ColumnName="PayTime" />
+                <ScalarProperty Name="PayAuthCode" ColumnName="PayAuthCode" />
+                <ScalarProperty Name="PayResault" ColumnName="PayResault" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SalesOrder_Log">
+            <EntityTypeMapping TypeName="FEDSMBRModel.SalesOrder_Log">
+              <MappingFragment StoreEntitySet="SalesOrder_Log">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="SalesOrderNo" ColumnName="SalesOrderNo" />
+                <ScalarProperty Name="Account" ColumnName="Account" />
+                <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+                <ScalarProperty Name="PaymentType" ColumnName="PaymentType" />
+                <ScalarProperty Name="PostageType" ColumnName="PostageType" />
+                <ScalarProperty Name="Price" ColumnName="Price" />
+                <ScalarProperty Name="CreatePrice" ColumnName="CreatePrice" />
+                <ScalarProperty Name="Amount" ColumnName="Amount" />
+                <ScalarProperty Name="HappyGoCardNo" ColumnName="HappyGoCardNo" />
+                <ScalarProperty Name="UseCouponPrice" ColumnName="UseCouponPrice" />
+                <ScalarProperty Name="UseCouponCode" ColumnName="UseCouponCode" />
+                <ScalarProperty Name="GetCouponCode" ColumnName="GetCouponCode" />
+                <ScalarProperty Name="UseCashPoint" ColumnName="UseCashPoint" />
+                <ScalarProperty Name="GetCashPoint" ColumnName="GetCashPoint" />
+                <ScalarProperty Name="UseDiscountPrice" ColumnName="UseDiscountPrice" />
+                <ScalarProperty Name="UseHappyGoPoint" ColumnName="UseHappyGoPoint" />
+                <ScalarProperty Name="GetHappyGoPoint" ColumnName="GetHappyGoPoint" />
+                <ScalarProperty Name="Postage" ColumnName="Postage" />
+                <ScalarProperty Name="ReceiverName" ColumnName="ReceiverName" />
+                <ScalarProperty Name="ReceiverAreaAM" ColumnName="ReceiverAreaAM" />
+                <ScalarProperty Name="ReceiverTelePhoneAM" ColumnName="ReceiverTelePhoneAM" />
+                <ScalarProperty Name="ReceiverExtAM" ColumnName="ReceiverExtAM" />
+                <ScalarProperty Name="ReceiverAreaPM" ColumnName="ReceiverAreaPM" />
+                <ScalarProperty Name="ReceiverTelePhonePM" ColumnName="ReceiverTelePhonePM" />
+                <ScalarProperty Name="ReceiverExtPM" ColumnName="ReceiverExtPM" />
+                <ScalarProperty Name="ReceiverCellPhone" ColumnName="ReceiverCellPhone" />
+                <ScalarProperty Name="ReceiverEmail" ColumnName="ReceiverEmail" />
+                <ScalarProperty Name="ReceiverZipCode" ColumnName="ReceiverZipCode" />
+                <ScalarProperty Name="ReceiverCity" ColumnName="ReceiverCity" />
+                <ScalarProperty Name="ReceiverArea" ColumnName="ReceiverArea" />
+                <ScalarProperty Name="ReceiverRoad" ColumnName="ReceiverRoad" />
+                <ScalarProperty Name="ReceiverAddress" ColumnName="ReceiverAddress" />
+                <ScalarProperty Name="ReceiverNote" ColumnName="ReceiverNote" />
+                <ScalarProperty Name="ShipmentNo" ColumnName="ShipmentNo" />
+                <ScalarProperty Name="ShipmentStatus" ColumnName="ShipmentStatus" />
+                <ScalarProperty Name="ShipmentDate" ColumnName="ShipmentDate" />
+                <ScalarProperty Name="IsDonate" ColumnName="IsDonate" />
+                <ScalarProperty Name="NPOBAN" ColumnName="NPOBAN" />
+                <ScalarProperty Name="CarrierId" ColumnName="CarrierId" />
+                <ScalarProperty Name="ReceiptNo" ColumnName="ReceiptNo" />
+                <ScalarProperty Name="ReceiptComapnyNo" ColumnName="ReceiptComapnyNo" />
+                <ScalarProperty Name="ReceiptNme" ColumnName="ReceiptNme" />
+                <ScalarProperty Name="ReceiptType" ColumnName="ReceiptType" />
+                <ScalarProperty Name="ReceiptZipCode" ColumnName="ReceiptZipCode" />
+                <ScalarProperty Name="ReceiptCity" ColumnName="ReceiptCity" />
+                <ScalarProperty Name="ReceiptArea" ColumnName="ReceiptArea" />
+                <ScalarProperty Name="ReceiptRoad" ColumnName="ReceiptRoad" />
+                <ScalarProperty Name="ReceiptAddress" ColumnName="ReceiptAddress" />
+                <ScalarProperty Name="ReceiptStatus" ColumnName="ReceiptStatus" />
+                <ScalarProperty Name="PayerName" ColumnName="PayerName" />
+                <ScalarProperty Name="PayerAreaAM" ColumnName="PayerAreaAM" />
+                <ScalarProperty Name="PayerTelephoneAM" ColumnName="PayerTelephoneAM" />
+                <ScalarProperty Name="PayerExtAM" ColumnName="PayerExtAM" />
+                <ScalarProperty Name="PayerAreaPM" ColumnName="PayerAreaPM" />
+                <ScalarProperty Name="PayerTelephonePM" ColumnName="PayerTelephonePM" />
+                <ScalarProperty Name="PayerExtPM" ColumnName="PayerExtPM" />
+                <ScalarProperty Name="PayerCellPhone" ColumnName="PayerCellPhone" />
+                <ScalarProperty Name="PayerCity" ColumnName="PayerCity" />
+                <ScalarProperty Name="PayerArea" ColumnName="PayerArea" />
+                <ScalarProperty Name="PayerZipCode" ColumnName="PayerZipCode" />
+                <ScalarProperty Name="PayerRoad" ColumnName="PayerRoad" />
+                <ScalarProperty Name="PayerAddress" ColumnName="PayerAddress" />
+                <ScalarProperty Name="PayAccount" ColumnName="PayAccount" />
+                <ScalarProperty Name="PayStatus" ColumnName="PayStatus" />
+                <ScalarProperty Name="PayPrice" ColumnName="PayPrice" />
+                <ScalarProperty Name="PayTime" ColumnName="PayTime" />
+                <ScalarProperty Name="PayAuthCode" ColumnName="PayAuthCode" />
+                <ScalarProperty Name="PayResault" ColumnName="PayResault" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="LogCreateDate" ColumnName="LogCreateDate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SmsSubmit_log">
+            <EntityTypeMapping TypeName="FEDSMBRModel.SmsSubmit_log">
+              <MappingFragment StoreEntitySet="SmsSubmit_log">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="SysId" ColumnName="SysId" />
+                <ScalarProperty Name="SrcAddress" ColumnName="SrcAddress" />
+                <ScalarProperty Name="DestAddress" ColumnName="DestAddress" />
+                <ScalarProperty Name="SmsBody" ColumnName="SmsBody" />
+                <ScalarProperty Name="ExpiryMinutes" ColumnName="ExpiryMinutes" />
+                <ScalarProperty Name="LongSmsFlag" ColumnName="LongSmsFlag" />
+                <ScalarProperty Name="FlashFlag" ColumnName="FlashFlag" />
+                <ScalarProperty Name="DrFlag" ColumnName="DrFlag" />
+                <ScalarProperty Name="FirstFailFlag" ColumnName="FirstFailFlag" />
+                <ScalarProperty Name="ResultCode" ColumnName="ResultCode" />
+                <ScalarProperty Name="ResultText" ColumnName="ResultText" />
+                <ScalarProperty Name="MessageId" ColumnName="MessageId" />
+                <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+                <ScalarProperty Name="IP" ColumnName="IP" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Temp_Member">
+            <EntityTypeMapping TypeName="FEDSMBRModel.Temp_Member">
+              <MappingFragment StoreEntitySet="Temp_Member">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="MemberId" ColumnName="MemberId" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Gender" ColumnName="Gender" />
+                <ScalarProperty Name="Birthday" ColumnName="Birthday" />
+                <ScalarProperty Name="ROCId" ColumnName="ROCId" />
+                <ScalarProperty Name="RealVerifyDate" ColumnName="RealVerifyDate" />
+                <ScalarProperty Name="EditDate" ColumnName="EditDate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="WhiteList">
+            <EntityTypeMapping TypeName="FEDSMBRModel.WhiteList">
+              <MappingFragment StoreEntitySet="WhiteList">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Domain" ColumnName="Domain" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="無" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

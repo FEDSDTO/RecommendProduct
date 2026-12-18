@@ -1,0 +1,553 @@
+﻿body {
+}
+
+.row {
+    margin-right: 0px;
+    margin-left: 0px;
+}
+
+.rowWidthMax_1281 {
+    max-width: 1281px;
+}
+
+/* Menu Setting */
+.bgChineseNewYear_Left {
+    background-color: #ED1D23;
+    height: 55px;
+}
+
+.bgChineseNewYear_Right {
+    background-color: #FF9933;
+    height: 55px;
+}
+.bgMidYear_Left {
+    background-color: #003366;
+    height: 55px;
+}
+
+.bgMidYear_Right {
+    background-color: #0047AB;
+    height: 55px;
+}
+
+.textMenu {
+    font-size: 20px;
+    padding-top: 15px;
+    padding-bottom: 15px;
+    text-align: center;
+    color: #FFFFFF;
+    font-family: "華康圓體","華康黑體", Arial, "Wingdings 3",'Microsoft JhengHei', 'Times New Roman';
+    letter-spacing: 3px;
+}
+
+/* Content */
+.secContent {
+    margin-top: 10px;
+}
+
+.bgGray {
+    background-color: #EFEFEF;
+    width: 412px;
+    height: 48px;
+}
+
+.MemberInfo{    
+    margin-top: 40px;
+    margin-left: 10px;
+    font-weight: bold;
+}
+
+.textSub {
+    font-size: 17px;
+    padding-top: 12px;
+    padding-bottom: 8px;
+    text-align: center;
+    color: #000000;
+    font-family: "華康圓體","華康黑體", Arial, "Wingdings 3",'Microsoft JhengHei', 'Times New Roman';
+    letter-spacing: 3px;
+}
+
+.textSub_SP {
+    font-size: 22px;
+    padding-top: 10px;
+    padding-bottom: 8px;
+    text-align: center;
+    color: #000000;
+    font-family: "華康圓體","華康黑體", Arial, "Wingdings 3",'Microsoft JhengHei', 'Times New Roman';
+    letter-spacing: 3px;
+}
+
+.regionMargin {
+    margin-top: 10px;
+}
+
+.imgProduct {
+    width: 95%;
+}
+
+.textContent_Title {
+    font-size: 20px;
+    text-align: left;
+    color: #000000;
+    font-family: "華康圓體","華康黑體", Arial, "Wingdings 3",'Microsoft JhengHei', 'Times New Roman';
+    font-weight: bold;
+}
+
+.textContent {
+    font-size: 17px;
+    text-align: left;
+    color: #000000;
+    font-family: "華康圓體","華康黑體", Arial, "Wingdings 3",'Microsoft JhengHei', 'Times New Roman';
+    font-weight: bold;
+}
+
+.textRed {
+    color: #FF0000;
+}
+
+.textBlue {
+    color: #0066FF;
+}
+
+.textDelete {
+    text-decoration: line-through
+}
+
+.textComingSoon {
+    font-size: 44px;
+    text-align: left;
+    color: #000000;
+    font-family: "華康圓體","華康黑體", Arial, "Wingdings 3",'Microsoft JhengHei', 'Times New Roman';
+    font-weight: bold;
+    text-align: center;
+}
+
+.btnStyle {
+    width: 162px;
+    height: 38px;
+    border: 1px solid rgba(0, 0, 0, 0.125);
+    background-color: #FFFFFF;
+    margin-top: 10px;
+    float: left;
+    color: #000000;
+    font-family: "華康圓體","華康黑體", Arial, "Wingdings 3",'Microsoft JhengHei', 'Times New Roman';
+}
+
+.btnBottom {
+    width: 60%;
+}
+
+.paddingTop {
+    padding-top: 20px;
+}
+
+/* Card */
+.card {
+    border: 0px;
+    border-bottom: solid 2px gray;
+}
+
+
+.cardLeft {
+    float: left;
+    width: 50%;
+    padding-left: 34px;
+}
+
+.cardRight {
+    float: right;
+    width: 50%;
+    padding-left: 20px;
+    padding-right: 37px;
+    padding-top: 70px;
+}
+
+.cardLeft_Title {
+    float: left;
+    width: 30%;
+    padding-left: 34px;
+}
+
+.cardRight_Title {
+    float: right;
+    width: 70%;
+    padding-left: 0px;
+    padding-right: 45px;
+    padding-top: 30px;
+}
+
+.cardRight_SP {
+    float: right;
+    width: 50%;
+    padding-left: 0px;
+    padding-right: 25px;
+    padding-top: 30px;
+}
+
+/* */
+@media(max-width:1024px) and (min-width:636px) {
+    .cardLeft_Title {
+        float: left;
+        width: 30%;
+        padding-left: 20px;
+    }
+
+    .cardRight_Title {
+        float: right;
+        width: 70%;
+        padding-left: 25px;
+        padding-right: 15px;
+        padding-top: 25px;
+    }
+
+    .cardRight_SP {
+        float: right;
+        width: 50%;
+        padding-left: 25px;
+        padding-right: 25px;
+        padding-top: 25px;
+    }
+
+    .imgProduct {
+        width: 95%;
+    }
+
+    .textRed {
+        color: #FF0000;
+    }
+
+    .paddingTop {
+        padding-top: 5px;
+    }
+
+    .textContent {
+        font-size: 16px;
+        text-align: left;
+        color: #000000;
+        font-family: "華康圓體","華康黑體", Arial, "Wingdings 3",'Microsoft JhengHei', 'Times New Roman';
+        font-weight: bold;
+    }
+}
+
+@media(max-width:636px) and (min-width:535px) {
+    .cardLeft {
+        float: left;
+        width: 50%;
+        padding-left: 10px;
+    }
+
+    .cardRight {
+        float: right;
+        width: 50%;
+        padding-left: 25px;
+        padding-right: 35px;
+        padding-top: 50px;
+    }
+
+    .cardLeft_Title {
+        float: left;
+        width: 30%;
+        padding-left: 10px;
+    }
+
+    .cardRight_Title {
+        float: right;
+        width: 70%;
+        padding-left: 25px;
+        padding-right: 15px;
+        padding-top: 15px;
+    }
+
+    .cardRight_SP {
+        float: right;
+        width: 50%;
+        padding-left: 25px;
+        padding-right: 25px;
+        padding-top: 25px;
+    }
+
+    .imgProduct {
+        width: 95%;
+    }
+
+    .textRed {
+        color: #FF0000;
+    }
+
+    .paddingTop {
+        padding-top: 0px;
+    }
+
+    .textContent {
+        font-size: 14px;
+        text-align: left;
+        color: #000000;
+        font-family: "華康圓體","華康黑體", Arial, "Wingdings 3",'Microsoft JhengHei', 'Times New Roman';
+        font-weight: bold;
+    }
+}
+
+@media(max-width:535px) {
+    .cardLeft {
+        float: left;
+        width: 50%;
+        padding-left: 10px;
+    }
+
+    .cardRight {
+        float: right;
+        width: 50%;
+        padding-left: 25px;
+        padding-right: 35px;
+        padding-top: 50px;
+    }
+
+    .cardLeft_Title {
+        float: left;
+        width: 30%;
+        padding-left: 5px;
+    }
+
+    .cardRight_Title {
+        float: right;
+        width: 70%;
+        padding-left: 25px;
+        padding-right: 5px;
+        padding-top: 5px;
+    }
+
+    .cardRight_SP {
+        float: right;
+        width: 50%;
+        padding-left: 25px;
+        padding-right: 25px;
+        padding-top: 25px;
+    }
+
+    .imgProduct {
+        width: 95%;
+    }
+
+    .textRed {
+        color: #FF0000;
+    }
+
+    .paddingTop {
+        padding-top: 0px;
+    }
+
+    .textContent {
+        font-size: 12px;
+        text-align: left;
+        color: #000000;
+        font-family: "華康圓體","華康黑體", Arial, "Wingdings 3",'Microsoft JhengHei', 'Times New Roman';
+        font-weight: bold;
+    }
+}
+
+/* Youtube 嵌入設定 */
+.embed-container {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    max-width: 100%;
+}
+
+    .embed-container iframe, .embed-container object, .embed-container embed {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+    }
+
+@media(max-width:575px) {
+    .cardLeft {
+        float: left;
+        width: 50%;
+        padding-left: 5px;
+    }
+
+    .cardRight {
+        float: right;
+        width: 50%;
+        padding-left: 35px;
+        padding-right: 15px;
+        padding-top: 35px;
+    }
+
+    .imgProduct {
+        width: 220px;
+        height: 220px;
+    }
+
+    .textRed {
+        color: #FF0000;
+    }
+
+    .textComingSoon {
+        font-size: 36px;
+        text-align: left;
+        color: #000000;
+        font-family: "華康圓體","華康黑體", Arial, "Wingdings 3",'Microsoft JhengHei', 'Times New Roman';
+        font-weight: bold;
+    }
+}
+
+@media(max-width:515px) {
+    .cardLeft {
+        float: left;
+        width: 50%;
+        padding-left: 0px;
+    }
+
+    .cardRight {
+        float: right;
+        width: 50%;
+        padding-left: 30px;
+        padding-right: 10px;
+        padding-top: 18px;
+    }
+
+    .imgProduct {
+        width: 200px;
+        height: 200px;
+    }
+
+    .textRed {
+        color: #FF0000;
+    }
+
+    .textComingSoon {
+        font-size: 32px;
+        text-align: left;
+        color: #000000;
+        font-family: "華康圓體","華康黑體", Arial, "Wingdings 3",'Microsoft JhengHei', 'Times New Roman';
+        font-weight: bold;
+        text-align: center;
+    }
+}
+
+@media(max-width:435px) {
+    .cardLeft {
+        float: left;
+        width: 50%;
+        padding-left: 0px;
+    }
+
+    .cardRight {
+        float: right;
+        width: 50%;
+        padding-left: 20px;
+        padding-right: 5px;
+        padding-top: 0px;
+    }
+
+    .imgProduct {
+        width: 180px;
+        height: 180px;
+    }
+
+    .textRed {
+        color: #FF0000;
+    }
+
+    .textComingSoon {
+        font-size: 28px;
+        text-align: left;
+        color: #000000;
+        font-family: "華康圓體","華康黑體", Arial, "Wingdings 3",'Microsoft JhengHei', 'Times New Roman';
+        font-weight: bold;
+        text-align: center;
+    }
+}
+
+@media(max-width:412px) {
+    .cardLeft {
+        float: left;
+        width: 50%;
+        margin-left: -10px;
+    }
+
+    .cardRight {
+        float: right;
+        width: 50%;
+        padding-left: 10px;
+        padding-right: 0px;
+        padding-top: 0px;
+    }
+
+    .imgProduct {
+        width: 150px;
+        height: 150px;
+    }
+
+    .bgGray {
+        background-color: #EFEFEF;
+        width: 280px;
+        height: 48px;
+    }
+
+    .btnStyle {
+        width: 100px;
+        height: 24px;
+        border: 1px solid rgba(0, 0, 0, 0.125);
+        background-color: #FFFFFF;
+        margin-top: 10px;
+        float: left;
+        color: #000000;
+        font-family: "華康圓體","華康黑體", Arial, "Wingdings 3",'Microsoft JhengHei', 'Times New Roman';
+    }
+
+    .textContent {
+        font-size: 14px;
+        text-align: left;
+        color: #000000;
+        font-family: "華康圓體","華康黑體", Arial, "Wingdings 3",'Microsoft JhengHei', 'Times New Roman';
+        font-weight: bold;
+    }
+
+    .textSub {
+        font-size: 15px;
+        padding-top: 12px;
+        padding-bottom: 8px;
+        text-align: center;
+        color: #000000;
+        font-family: "華康圓體","華康黑體", Arial, "Wingdings 3",'Microsoft JhengHei', 'Times New Roman';
+        letter-spacing: 0px;
+    }
+
+    .textRed {
+        color: #FF0000;
+    }
+
+    .textComingSoon {
+        font-size: 24px;
+        text-align: left;
+        color: #000000;
+        font-family: "華康圓體","華康黑體", Arial, "Wingdings 3",'Microsoft JhengHei', 'Times New Roman';
+        font-weight: bold;
+        text-align: center;
+    }
+}
+
+@media(max-width:360px) {
+    .imgProduct {
+        width: 125px;
+        height: 125px;
+    }
+
+    .textRed {
+        color: #FF0000;
+    }
+
+    .textComingSoon {
+        font-size: 20px;
+        text-align: left;
+        color: #000000;
+        font-family: "華康圓體","華康黑體", Arial, "Wingdings 3",'Microsoft JhengHei', 'Times New Roman';
+        font-weight: bold;
+        text-align: center;
+    }
+}

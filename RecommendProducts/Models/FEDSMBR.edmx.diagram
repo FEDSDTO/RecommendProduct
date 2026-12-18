@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="daacb9cde69f4b11832989282f054327" Name="Diagram1">
+        <EntityTypeShape EntityType="FEDSMBRModel.ActionToken" Width="1.5" PointX="10.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="FEDSMBRModel.Application" Width="1.5" PointX="10.75" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="FEDSMBRModel.ApplicationTokenList" Width="1.5" PointX="10.75" PointY="7.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="FEDSMBRModel.Apply" Width="1.5" PointX="3" PointY="3.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="FEDSMBRModel.AppVersion" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="FEDSMBRModel.Area" Width="1.5" PointX="8" PointY="8.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="FEDSMBRModel.CashPoint" Width="1.5" PointX="3" PointY="6.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="FEDSMBRModel.CashPoint_Log" Width="1.5" PointX="10.75" PointY="10.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="FEDSMBRModel.CheckMember_Log" Width="1.5" PointX="12.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="FEDSMBRModel.City" Width="1.5" PointX="5.75" PointY="9.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="FEDSMBRModel.Coupon" Width="1.5" PointX="12.75" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="FEDSMBRModel.ErrorLog" Width="1.5" PointX="2.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="FEDSMBRModel.HappyGoCard" Width="1.5" PointX="5.75" PointY="12.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="FEDSMBRModel.HappyGoCard_Log" Width="1.5" PointX="7.75" PointY="12.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="FEDSMBRModel.Member" Width="1.5" PointX="0.75" PointY="22" IsExpanded="true" />
+        <EntityTypeShape EntityType="FEDSMBRModel.Member_Log" Width="1.5" PointX="3" PointY="14.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="FEDSMBRModel.MemberCar" Width="1.5" PointX="3" PointY="11.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="FEDSMBRModel.MemberCoupon" Width="1.5" PointX="12.75" PointY="9.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="FEDSMBRModel.MemberCoupon_Log" Width="1.5" PointX="12.75" PointY="13.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="FEDSMBRModel.MemberDevice" Width="1.5" PointX="3" PointY="24.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="FEDSMBRModel.MemberNewIdentity" Width="1.5" PointX="14.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="FEDSMBRModel.MemberPhoneFight" Width="1.5" PointX="14.75" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="FEDSMBRModel.MemberReceive" Width="1.5" PointX="3" PointY="27.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="FEDSMBRModel.MemberSocialIdentity" Width="1.5" PointX="14.75" PointY="7.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="FEDSMBRModel.MemberTokenList" Width="1.5" PointX="9.75" PointY="14.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="FEDSMBRModel.Message" Width="1.5" PointX="14.75" PointY="10.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="FEDSMBRModel.MessageTask" Width="1.5" PointX="5.75" PointY="2.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="FEDSMBRModel.Parameter" Width="1.5" PointX="14.75" PointY="14.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="FEDSMBRModel.ParkingOrder" Width="1.5" PointX="3" PointY="31.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="FEDSMBRModel.ParkingOrder_Log" Width="1.5" PointX="16.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="FEDSMBRModel.PushCommand" Width="1.5" PointX="16.75" PointY="6.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="FEDSMBRModel.PushDevice" Width="1.5" PointX="8" PointY="1.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="FEDSMBRModel.PushImport" Width="1.5" PointX="8" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="FEDSMBRModel.SalesOrder" Width="1.5" PointX="3" PointY="37.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="FEDSMBRModel.SalesOrder_Log" Width="1.5" PointX="5.25" PointY="37.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="FEDSMBRModel.SmsSubmit_log" Width="1.5" PointX="16.75" PointY="9.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="FEDSMBRModel.Temp_Member" Width="1.5" PointX="16.75" PointY="14.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="FEDSMBRModel.WhiteList" Width="1.5" PointX="5.75" PointY="17.75" IsExpanded="true" />
+        <AssociationConnector Association="FEDSMBRModel.FK_Apply_Member" ManuallyRouted="false" />
+        <AssociationConnector Association="FEDSMBRModel.FK_District_City" ManuallyRouted="false" />
+        <AssociationConnector Association="FEDSMBRModel.FK_CashCoupon_Member" ManuallyRouted="false" />
+        <AssociationConnector Association="FEDSMBRModel.FK_Member_Log_Member" ManuallyRouted="false" />
+        <AssociationConnector Association="FEDSMBRModel.FK_MemberCar_Member" ManuallyRouted="false" />
+        <AssociationConnector Association="FEDSMBRModel.FK_MemberDevice_Member" ManuallyRouted="false" />
+        <AssociationConnector Association="FEDSMBRModel.FK_MemberReceive_Member" ManuallyRouted="false" />
+        <AssociationConnector Association="FEDSMBRModel.FK_Order_Member" ManuallyRouted="false" />
+        <AssociationConnector Association="FEDSMBRModel.FK_ParkingOrder_Member" ManuallyRouted="false" />
+        <AssociationConnector Association="FEDSMBRModel.FK_PushDevice_MessageTask" ManuallyRouted="false" />
+        <AssociationConnector Association="FEDSMBRModel.FK_PushImport_MessageTask" ManuallyRouted="false" />
+        <AssociationConnector Association="FEDSMBRModel.FK_Order_log_Order" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
